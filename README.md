@@ -87,7 +87,7 @@ corepack pnpm dev
 
 打开终端显示的网址，进入 `/#/guide` 查看安装指南，或在 `/#/components` 试用组件。开发命令会先构建四个包。将 `site/public/` 中所需的脚本或安装包复制到你的项目。
 
-例如，将 Vue 安装包复制到目标项目的 `package.json` 旁，在该目录执行 `npm install ./pome-ui-vue-0.6.0.tgz`。请保留压缩包，方便重新安装依赖。
+例如，将 Vue 安装包复制到目标项目的 `package.json` 旁，在该目录执行 `npm install ./pome-ui-vue-0.6.1.tgz`。请保留压缩包，方便重新安装依赖。
 
 ## 中英文切换
 

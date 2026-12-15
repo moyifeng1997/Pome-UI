@@ -132,7 +132,7 @@ During a group exit, elements that finish early stay transparent until the group
 
 ## Install a local build
 
-To test a local change, install the workspace dependencies in the [Pome UI repository](https://github.com/moyifeng1997/Pome-UI) and run `corepack pnpm build:motion` followed by `corepack pnpm --filter @pome-ui/motion pack` at the repository root. Copy `packages/motion/pome-ui-motion-0.4.0.tgz` to your app’s root, run `npm install ./pome-ui-motion-0.4.0.tgz` and keep the archive for future installs.
+To test a local change, install the workspace dependencies in the [Pome UI repository](https://github.com/moyifeng1997/Pome-UI) and run `corepack pnpm build:motion` followed by `corepack pnpm --filter @pome-ui/motion pack` at the repository root. Copy `packages/motion/pome-ui-motion-0.4.1.tgz` to your app’s root, run `npm install ./pome-ui-motion-0.4.1.tgz` and keep the archive for future installs.
 
 ## License
 

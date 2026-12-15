@@ -59,7 +59,7 @@ test('组件源码与下载包', async ({page,context,browserName}) => {
   await page.getByText('查看安装指南').click()
   const download = page.waitForEvent('download')
   await page.locator('a[download][href*="pome-ui-vue"]').click()
-  expect((await download).suggestedFilename()).toBe('pome-ui-vue-0.6.0.tgz')
+  expect((await download).suggestedFilename()).toBe('pome-ui-vue-0.6.1.tgz')
   expect(await (await download).failure()).toBeNull()
 })
 

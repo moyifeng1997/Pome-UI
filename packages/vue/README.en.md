@@ -110,7 +110,7 @@ Visit `/#/components` on the local docs site for props, slots and examples. Try 
 
 ## Install a local build
 
-To test a local change, install the workspace dependencies in the [Pome UI repository](https://github.com/moyifeng1997/Pome-UI) and run `corepack pnpm build:vue` followed by `corepack pnpm --filter @pome-ui/vue pack` at the repository root. Copy `packages/vue/pome-ui-vue-0.6.0.tgz` to your app’s root, run `npm install ./pome-ui-vue-0.6.0.tgz` and keep the archive for future installs.
+To test a local change, install the workspace dependencies in the [Pome UI repository](https://github.com/moyifeng1997/Pome-UI) and run `corepack pnpm build:vue` followed by `corepack pnpm --filter @pome-ui/vue pack` at the repository root. Copy `packages/vue/pome-ui-vue-0.6.1.tgz` to your app’s root, run `npm install ./pome-ui-vue-0.6.1.tgz` and keep the archive for future installs.
 
 ## License
 

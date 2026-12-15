@@ -1,6 +1,6 @@
 {
   "name": "@pome-ui/motion",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "Dependency-free JavaScript animations, gestures and scroll effects built on the Web Animations API.",
   "keywords": ["pome-ui", "animation", "web-animations-api", "javascript", "gestures", "parallax", "reduced-motion"],
   "homepage": "https://github.com/moyifeng1997/Pome-UI/tree/main/packages/motion#readme",

@@ -87,7 +87,7 @@ corepack pnpm dev
 
 Open the URL printed in the terminal. Visit `/#/guide` for installation instructions or `/#/components` to try the components. The development command builds all four packages first. Copy the script or archive you need from `site/public/` to your project.
 
-For example, copy the Vue archive next to your app’s `package.json` and run `npm install ./pome-ui-vue-0.6.0.tgz` in that directory. Keep the archive for future installs.
+For example, copy the Vue archive next to your app’s `package.json` and run `npm install ./pome-ui-vue-0.6.1.tgz` in that directory. Keep the archive for future installs.
 
 ## English and Chinese
 

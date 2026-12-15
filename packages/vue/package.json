@@ -1,6 +1,6 @@
 {
   "name": "@pome-ui/vue",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "description": "Apple-inspired Vue 3 components with TypeScript support, responsive layouts, forms and data tables.",
   "keywords": ["pome-ui", "vue", "vue3", "ui-components", "typescript", "reka-ui", "data-table", "responsive-layout"],
   "homepage": "https://github.com/moyifeng1997/Pome-UI/tree/main/packages/vue#readme",

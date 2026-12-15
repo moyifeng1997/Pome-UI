@@ -110,7 +110,7 @@ const selected = ref<TableKey[]>([])
 
 ## 从源码安装
 
-如需测试本地修改，在 [Pome UI 仓库](https://github.com/moyifeng1997/Pome-UI) 根目录安装依赖并运行 `corepack pnpm build:vue`，再运行 `corepack pnpm --filter @pome-ui/vue pack`。将 `packages/vue/pome-ui-vue-0.6.0.tgz` 复制到目标项目根目录，执行 `npm install ./pome-ui-vue-0.6.0.tgz` 并保留压缩包。
+如需测试本地修改，在 [Pome UI 仓库](https://github.com/moyifeng1997/Pome-UI) 根目录安装依赖并运行 `corepack pnpm build:vue`，再运行 `corepack pnpm --filter @pome-ui/vue pack`。将 `packages/vue/pome-ui-vue-0.6.1.tgz` 复制到目标项目根目录，执行 `npm install ./pome-ui-vue-0.6.1.tgz` 并保留压缩包。
 
 ## 开源许可
 

@@ -40,4 +40,4 @@ const field = Aurora.mount('#background', {
 
 ## 从源码安装
 
-如需测试本地修改，在 [Pome UI 仓库](https://github.com/moyifeng1997/Pome-UI) 根目录安装依赖并运行 `corepack pnpm build:effects`，再运行 `corepack pnpm --filter @pome-ui/effects pack`。将 `packages/effects/pome-ui-effects-0.1.0.tgz` 复制到目标项目根目录，执行 `npm install ./pome-ui-effects-0.1.0.tgz` 并保留压缩包。
+如需测试本地修改，在 [Pome UI 仓库](https://github.com/moyifeng1997/Pome-UI) 根目录安装依赖并运行 `corepack pnpm build:effects`，再运行 `corepack pnpm --filter @pome-ui/effects pack`。将 `packages/effects/pome-ui-effects-0.1.1.tgz` 复制到目标项目根目录，执行 `npm install ./pome-ui-effects-0.1.1.tgz` 并保留压缩包。

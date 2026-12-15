@@ -40,4 +40,4 @@ const field = Aurora.mount('#background', {
 
 ## Install a local build
 
-To test a local change, install the workspace dependencies in the [Pome UI repository](https://github.com/moyifeng1997/Pome-UI) and run `corepack pnpm build:effects` followed by `corepack pnpm --filter @pome-ui/effects pack` at the repository root. Copy `packages/effects/pome-ui-effects-0.1.0.tgz` to your app’s root, run `npm install ./pome-ui-effects-0.1.0.tgz` and keep the archive for future installs.
+To test a local change, install the workspace dependencies in the [Pome UI repository](https://github.com/moyifeng1997/Pome-UI) and run `corepack pnpm build:effects` followed by `corepack pnpm --filter @pome-ui/effects pack` at the repository root. Copy `packages/effects/pome-ui-effects-0.1.1.tgz` to your app’s root, run `npm install ./pome-ui-effects-0.1.1.tgz` and keep the archive for future installs.

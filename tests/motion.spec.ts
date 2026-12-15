@@ -22,7 +22,7 @@ test('动画设置驱动预览、复制示例和下载入口', async ({ page }) 
     await expect(page.locator('.snippet code').first()).toContainText("'flipIn', { duration: 2000, stagger: 110 }")
     await expect(page.getByText('独立示例')).toHaveAttribute('href', './' + path + '.html')
   }
-  for (const name of ['pome-motion.js', 'pome-ui-motion-0.4.0.tgz']) {
+  for (const name of ['pome-motion.js', 'pome-ui-motion-0.4.1.tgz']) {
     const download = page.waitForEvent('download')
     await page.locator('a[download][href="./' + name + '"]').click()
     expect((await download).suggestedFilename()).toBe(name)

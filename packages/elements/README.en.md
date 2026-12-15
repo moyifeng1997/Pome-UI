@@ -121,7 +121,7 @@ Use a modern browser with Custom Elements, Shadow DOM, constructable stylesheets
 
 ## Install a local build
 
-To test a local change, install the workspace dependencies in the [Pome UI repository](https://github.com/moyifeng1997/Pome-UI) and run `corepack pnpm build:elements` followed by `corepack pnpm --filter @pome-ui/elements pack` at the repository root. Copy `packages/elements/pome-ui-elements-0.4.0.tgz` to your app’s root, run `npm install ./pome-ui-elements-0.4.0.tgz` and keep the archive for future installs.
+To test a local change, install the workspace dependencies in the [Pome UI repository](https://github.com/moyifeng1997/Pome-UI) and run `corepack pnpm build:elements` followed by `corepack pnpm --filter @pome-ui/elements pack` at the repository root. Copy `packages/elements/pome-ui-elements-0.4.1.tgz` to your app’s root, run `npm install ./pome-ui-elements-0.4.1.tgz` and keep the archive for future installs.
 
 ## License
 
