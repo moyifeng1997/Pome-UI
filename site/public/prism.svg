@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="sky" x2="1" y2=".38">
+      <stop stop-color="#fff"/><stop offset=".38" stop-color="#f6fbff"/><stop offset=".72" stop-color="#c6eaff"/><stop offset="1" stop-color="#87befd"/>
+    </linearGradient>
+    <linearGradient id="crest" x1=".4" y1=".26" x2=".9" y2=".65">
+      <stop stop-color="#f5ffff"/><stop offset=".15" stop-color="#b4f9ff"/><stop offset=".38" stop-color="#58bdff"/><stop offset=".65" stop-color="#316cfe"/><stop offset=".83" stop-color="#8174ff"/><stop offset="1" stop-color="#e2cbff"/>
+    </linearGradient>
+    <linearGradient id="azure" x1=".51" y1=".34" x2=".96" y2=".96">
+      <stop stop-color="#d5fcff"/><stop offset=".22" stop-color="#77eaff"/><stop offset=".51" stop-color="#2eafff"/><stop offset=".8" stop-color="#506bfa"/><stop offset="1" stop-color="#b2a1ff"/>
+    </linearGradient>
+    <linearGradient id="shell" x1=".5" y1=".56" x2=".62" y2=".99">
+      <stop stop-color="#fff"/><stop offset=".22" stop-color="#deecff"/><stop offset=".54" stop-color="#b7c9ff"/><stop offset=".83" stop-color="#7195ff"/><stop offset="1" stop-color="#c0adff"/>
+    </linearGradient>
+    <linearGradient id="edge" x2=".7" y2=".65">
+      <stop stop-color="#b0cbff"/><stop offset=".42" stop-color="#9ebafd"/><stop offset=".77" stop-color="#e6e6ff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="front" x1=".28" y1="0" x2=".76" y2="1">
+      <stop stop-color="#fff"/><stop offset=".18" stop-color="#c0f6ff"/><stop offset=".4" stop-color="#65cbff"/><stop offset=".76" stop-color="#6977ff"/><stop offset="1" stop-color="#b68bfa"/>
+    </linearGradient>
+    <radialGradient id="light"><stop stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+    <radialGradient id="peach"><stop stop-color="#ffc5cd"/><stop offset=".64" stop-color="#ffd6fe" stop-opacity=".7"/><stop offset="1" stop-color="#ead7ff" stop-opacity="0"/></radialGradient>
+    <filter id="gloss" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="16"/></filter>
+  </defs>
+  <rect width="1600" height="900" fill="url(#sky)"/>
+  <ellipse cx="330" cy="838" rx="604" ry="330" fill="url(#peach)"/>
+  <path fill="url(#crest)" d="M410 960C1250 514 769 57 1530 -140H1700V940Z"/>
+  <path d="M619 828C1170 422 864 101 1509 -133" stroke="#fff" stroke-width="32" opacity=".72" filter="url(#gloss)" fill="none"/>
+  <path fill="url(#azure)" d="M-50 920C605 381 1204 720 1338 -46L1650 -79V970H-50Z"/>
+  <path d="M0 881C618 403 1204 720 1338 -46" stroke="#fff" stroke-width="3" fill="none"/>
+  <path fill="url(#shell)" d="M-32 733C570 946 632 349 1215 456Q1451 503 1650 296V980H-32Z"/>
+  <path d="M-40 735C571 944 632 349 1215 456Q1451 503 1650 296" stroke="#fff" stroke-width="12" filter="url(#gloss)" fill="none"/>
+  <path d="M-45 950C203 664 505 1088 956 609C1124 430 1352 280 1664 345V978" fill="url(#front)"/>
+  <path d="M551 870C986 834 1049 261 1660 343" stroke="#fff" stroke-width="34" opacity=".54" filter="url(#gloss)" fill="none"/>
+  <path fill="url(#crest)" d="M972 938C1459 751 1409 423 1644 178V948Z"/>
+  <path d="M990 935C1454 754 1418 418 1648 178" stroke="#fff" stroke-width="5" opacity=".8" fill="none"/>
+  <path fill="url(#edge)" d="M-30 651C384 732 444 1023 1071 833L1600 900H-30Z"/>
+  <ellipse cx="1447" cy="986" rx="567" ry="381" fill="url(#peach)"/>
+  <ellipse cx="273" cy="354" rx="743" ry="608" fill="url(#light)"/>
+</svg>

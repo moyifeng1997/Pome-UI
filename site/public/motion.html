@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>原生 JavaScript · Pome Motion</title>
+  <link rel="icon" href="./pome.svg">
+  <script src="./pome-motion.js"></script>
+  <style>
+    * { box-sizing:border-box }
+    body { margin:0; color:#1b2131; font:16px/1.5 -apple-system,BlinkMacSystemFont,sans-serif; background:#eff6ff url('./waves.svg') center / cover fixed }
+    main { max-width:460px; margin:10vh auto; padding:0 18px }
+    h1 { letter-spacing:-1px; margin:36px 0 8px }
+    p { color:#535d71; margin:0 0 24px }
+    a { color:#065ebf; text-decoration:none }
+    button { border:0; padding:11px 20px; font:inherit; background:#0668df; color:white; border-radius:32px; cursor:pointer }
+    ul { list-style:none; padding:0; margin:24px 0 }
+    li { background:#ffffffca; display:flex; align-items:center; gap:14px; border-radius:22px; margin:14px 0; padding:18px; box-shadow:0 6px 18px #1d3a780e; border:1px solid #fff }
+    i { width:40px; height:40px; border-radius:12px; background:linear-gradient(145deg,#66d9ff,#0078ff) }
+    li:nth-child(2) i { background:linear-gradient(145deg,#fca988,#ff265b) }
+    li:nth-child(3) i { background:linear-gradient(145deg,#c3b1ff,#7448fc) }
+    small { margin-left:auto; color:#535d71 }
+    @media(prefers-reduced-motion:reduce) { button { display:none } }
+  </style>
+</head>
+<body>
+<main>
+  <a href="./#/motion">← 返回动画库</a>
+  <h1>Pome Motion</h1>
+  <p>原生 JavaScript · 列表逐项上浮</p>
+  <ul>
+    <li><i></i>海边的早晨<small>照片</small></li>
+    <li><i></i>夏日歌单<small>音乐</small></li>
+    <li><i></i>旅行手记<small>文档</small></li>
+  </ul>
+  <button>重播动画</button>
+</main>
+<script>
+  const english = localStorage.getItem('pome-lang') === 'en'
+  const labels = {
+    "原生 JavaScript · Pome Motion": "Vanilla JavaScript · Pome Motion",
+    "← 返回动画库": "← Back to Motion",
+    "原生 JavaScript · 列表逐项上浮": "Vanilla JavaScript · Staggered entrance",
+    "海边的早晨": "Morning by the sea",
+    "照片": "Photos",
+    "夏日歌单": "Summer playlist",
+    "音乐": "Music",
+    "旅行手记": "Travel journal",
+    "文档": "docs",
+    "重播动画": "Replay animation"
+  }
+  const translate = text => english ? labels[text] ?? text : text
+  if (english) {
+    document.documentElement.lang = 'en'
+    document.title = translate(document.title)
+    for (const element of document.querySelectorAll('main *')) {
+      for (const node of element.childNodes) {
+        if (node.nodeType !== Node.TEXT_NODE) continue
+        const text = node.data.trim()
+        if (labels[text]) node.data = node.data.replace(text, labels[text])
+      }
+      for (const attr of element.attributes) {
+        if (labels[attr.value]) attr.value = labels[attr.value]
+      }
+    }
+  }
+</script>
+<script>
+  function replay() {
+    PomeMotion.animate('li', 'rise', { duration: 550, stagger: 100 })
+  }
+  document.querySelector('button').addEventListener('click', replay)
+  replay()
+</script>
+</body>
+</html>

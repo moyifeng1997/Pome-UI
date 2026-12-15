@@ -1,0 +1,33 @@
+<style>
+  body { background:linear-gradient(145deg,#d2e7ff,#e6e2ff 60%,#fbddeb); color:#21243c }
+  main { width:min(88vw,372px); padding:18px; background:#ffffffad; box-shadow:0 16px 50px #4c418f20;
+    border:1px solid white; border-radius:26px }
+  header,li { display:flex; align-items:center; gap:12px }
+  header { padding:0 4px 12px; justify-content:space-between; font-size:18px }
+  button { color:#005dc6; background:#dfedff; padding:8px 14px; border-radius:18px; font-size:13px; font-weight:600 }
+  ol { list-style:none; display:grid; gap:7px; padding:0; margin:0 }
+  li { background:white; border-radius:15px; padding:10px 14px 10px 10px; font-weight:550; box-shadow:0 1px 4px #354e9210 }
+  i { display:grid; place-items:center; width:34px; height:34px; background:#276cf6; color:white; border-radius:11px; font-style:normal }
+  span { margin-left:auto; font-size:13px; font-variant-numeric:tabular-nums; color:#63657d }
+</style>
+<main>
+  <header><b>今日步数</b><button>按步数排序</button></header>
+  <ol>
+    <li><i>林</i>林夏<span>6,402 步</span></li>
+    <li><i style="background:#da4c80">周</i>周可<span>9,158 步</span></li>
+    <li><i style="background:#008978">苏</i>苏青<span>7,630 步</span></li>
+  </ol>
+</main>
+<script>
+const list = document.querySelector('ol')
+const original = [...list.children]
+const button = document.querySelector('button')
+const steps = row => Number(row.querySelector('span').textContent.replace(/\D/g, ''))
+let sorted = false
+button.onclick = () => {
+  sorted = !sorted
+  const order = sorted ? [...original].sort((a, b) => steps(b) - steps(a)) : original
+  PomeMotion.reorder(original, () => list.append(...order), { duration: 480 })
+  button.textContent = sorted ? '恢复原序' : '按步数排序'
+}
+</script>

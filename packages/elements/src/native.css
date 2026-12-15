@@ -1,0 +1,20 @@
+:host { display:inline-block; min-width:0; box-sizing:border-box; vertical-align:middle; color:var(--p-text); font: 14px/1.45 var(--p-font) }
+:host([hidden]) { display:none !important }
+:host(:is(pome-glass,pome-card,pome-setting-row,pome-progress,pome-grid,pome-container,pome-split,pome-row,pome-stack,pome-table,pome-empty,pome-skeleton,pome-calendar,pome-slider,pome-search-input)) { display:block }
+:host(pome-dialog) { display:contents }
+:host(pome-button) .p-button, .p-input { width:100% }
+:host(pome-button[disabled]), :host(pome-button[loading]) { pointer-events:none }
+:host(pome-tooltip), :host(pome-popover) { position:relative }
+::slotted(*) { min-width:0; box-sizing:border-box }
+*, *::before, *::after { box-sizing:border-box }
+dialog.p-dialog { margin:0; border:none; color:var(--p-text) }
+dialog::backdrop { background:#080c1b66 }
+[popover] { position:fixed; inset:auto; margin:0; border:0; max-height:80dvh; overflow:auto }
+.p-dialog h2 { margin-block:0 }
+.p-switch { display:flex; align-items:center }
+.p-table .p-pick input { width:17px; height:17px; accent-color:var(--p-accent); cursor:pointer }
+.p-pagination { font-size:14px }
+.p-spin { vertical-align:middle }
+.p-calendar button, .p-close { cursor:pointer }
+.p-button .p-spin[hidden] { display:none }
+[hidden] { display: none !important }

@@ -1,0 +1,16 @@
+{
+  "name": "@pome-ui/motion",
+  "version": "0.4.0",
+  "type": "module",
+  "files": ["dist", "README.en.md"],
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" },
+    "./pome-motion.js": "./dist/pome-motion.js"
+  },
+  "scripts": {
+    "build": "vite build && cp src/index.d.ts dist/ && cp dist/pome-motion.js ../../site/public/"
+  }
+}

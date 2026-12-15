@@ -1,0 +1,15 @@
+{
+  "name": "@pome-ui/elements",
+  "version": "0.4.0",
+  "type": "module",
+  "files": ["dist", "README.en.md"],
+  "sideEffects": true,
+  "main": "./dist/pome.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "default": "./dist/pome.js" }
+  },
+  "scripts": {
+    "build": "vite build && cp src/index.d.ts dist/ && cp dist/pome.js ../../site/public/pome.js"
+  }
+}

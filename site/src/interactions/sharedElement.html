@@ -1,0 +1,39 @@
+<style>
+  body { background:linear-gradient(130deg,#fae9d5,#ffc8b1 48%,#eeaab1) }
+  button { width:min(88vw,366px); position:relative; height:104px; background:#fff; border-radius:26px;
+    text-align:left; box-shadow:0 18px 45px #7c39402b; color:#39232b }
+  .art { position:absolute; left:12px; top:12px; width:80px; height:80px; overflow:hidden; border-radius:16px;
+    background:radial-gradient(circle at 65% 38%,#fffacd 0 11%,transparent 11.4%),linear-gradient(#fa7368,#ffd38a) }
+  .art svg { width:100%; height:65%; position:absolute; bottom:0; left:0 }
+  .info { position:absolute; top:26px; left:110px }
+  strong { font-size:19px; display:block; margin-bottom:6px }
+  small { color:#826a72; font-size:13px }
+  .arrow { position:absolute; top:42px; right:22px; font-size:17px }
+  [aria-expanded=true] { height:min(86vh,336px) }
+  [aria-expanded=true] .art { width:calc(100% - 24px); height:calc(100% - 110px) }
+  [aria-expanded=true] .info { top:auto; bottom:24px; left:24px }
+  [aria-expanded=true] .arrow { top:auto; bottom:36px; rotate:180deg }
+</style>
+<button aria-expanded="false">
+  <span class="art">
+    <svg viewBox="0 0 320 145" preserveAspectRatio="none" aria-hidden="true">
+      <path fill="#d76658" d="M0 0Q60 5 140 50T320 20V145H0"/>
+      <path fill="#aa404a" d="M0 41Q80 74 143 60T320 4V145H0"/>
+      <path fill="#703050" d="M0 46Q53 26 167 91T320 62V145H0"/>
+      <path fill="#351e46" d="M0 110Q67 66 170 105T320 88V145H0"/>
+    </svg>
+  </span>
+  <span class="info"><strong>落日山谷</strong><small>旅行相册 · 24 张照片</small></span>
+  <span class="arrow" aria-hidden="true">↗</span>
+</button>
+<script>
+const card = document.querySelector('button')
+const art = card.querySelector('.art')
+card.onclick = () => {
+  PomeMotion.sharedElement(art, () => {
+    const open = card.getAttribute('aria-expanded') === 'true'
+    card.setAttribute('aria-expanded', String(!open))
+  })
+  PomeMotion.animate('.info', 'fadeIn', { delay: 100 })
+}
+</script>

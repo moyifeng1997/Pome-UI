@@ -1,0 +1,39 @@
+<style>
+  body { background:linear-gradient(140deg,#c4ebe5,#eef9ed); color:#193432 }
+  main { width:min(89vw,390px) }
+  h2 { font-size:20px; margin:0 0 14px 6px }
+  article { border-radius:21px; overflow:hidden; position:relative; background:#057f72; box-shadow:0 15px 28px #2878671c }
+  button { height:96px; color:white; background:transparent; font-weight:600 }
+  button:focus-visible { outline-offset:-5px }
+  #action { position:absolute; right:0; width:88px }
+  #message { position:relative; width:100%; background:white; color:#172f31; border-radius:20px;
+    text-align:left; display:flex; align-items:center; gap:13px; padding:0 18px; user-select:none; -webkit-user-select:none }
+  i { background:linear-gradient(135deg,#3cb2ba,#135576); display:grid; place-items:center; font-style:normal;
+    width:42px; height:42px; border-radius:50%; color:white }
+  small { display:block; font-weight:400; color:#5e7374; margin-top:5px }
+  output { display:block; margin:12px 6px 0; font-size:13px; color:#315951 }
+</style>
+<main>
+  <h2>收件箱</h2>
+  <article>
+    <button id="action" disabled>标为已读</button>
+    <button id="message" aria-controls="action"><i>陈</i><span>陈一<small>周末一起去看展吗？</small></span></button>
+  </article>
+  <output>1 条未读</output>
+</main>
+<script>
+const message = document.querySelector('#message')
+const action = document.querySelector('#action')
+const stop = PomeMotion.swipe(message, {
+  distance: -88,
+  onChange(open) { action.disabled = !open }
+})
+let read = false
+action.onclick = () => {
+  read = !read
+  action.textContent = read ? '标为未读' : '标为已读'
+  document.querySelector('output').textContent = read ? '全部已读' : '1 条未读'
+  message.click()
+  message.focus()
+}
+</script>

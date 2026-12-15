@@ -1,0 +1,28 @@
+<style>
+  body { background:radial-gradient(ellipse at top left,#bceee8,transparent 68%),linear-gradient(140deg,#d1f0eb,#9ccdfc); color:#133c52 }
+  main { width:min(88vw,354px); background:#ffffffcb; box-shadow:0 18px 36px #11598521; border:1px solid white; border-radius:26px; padding:22px }
+  header { display:flex; align-items:center; justify-content:space-between; font-weight:600 }
+  button { padding:8px 16px; border-radius:24px; font-size:13px; color:white; background:#0063c9 }
+  strong { display:block; font-size:52px; letter-spacing:-2px; font-variant-numeric:tabular-nums; margin:6px 0 }
+  svg { width:100%; height:72px; display:block }
+</style>
+<main>
+  <header><span>累计浏览量</span><button>模拟增长</button></header>
+  <strong>12,480</strong>
+  <svg viewBox="0 0 300 72" preserveAspectRatio="none" aria-hidden="true">
+    <defs><linearGradient id="fill" x2="0" y2="1"><stop stop-color="#009fbb" stop-opacity=".45"/><stop offset="1" stop-color="#009fbb" stop-opacity="0"/></linearGradient></defs>
+    <path fill="url(#fill)" d="M0 58 32 42 68 51 110 24 137 33 178 17 220 35 247 19 270 24 300 4V72H0Z"/>
+    <path fill="none" stroke="#0588a2" stroke-linejoin="round" stroke-width="4" d="M0 58 32 42 68 51 110 24 137 33 178 17 220 35 247 19 270 24 300 4"/>
+  </svg>
+</main>
+<script>
+const total = document.querySelector('strong')
+const format = new Intl.NumberFormat('zh-CN', { maximumFractionDigits: 0 }).format
+let views = 12480
+PomeMotion.countTo(total, views, { from: 0, format })
+document.querySelector('button').onclick = () => {
+  views += 1280
+  PomeMotion.countTo(total, views, { format })
+  PomeMotion.animate('svg', 'wipeIn', { duration: 650 })
+}
+</script>

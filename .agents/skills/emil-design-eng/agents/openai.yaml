@@ -1,0 +1,4 @@
+interface:
+  display_name: "Skills for Design Engineer"
+  short_description: "用于 Pome UI 的组件设计、交互动效、响应式布局与可访问性审查"
+  default_prompt: "使用 $emil-design-eng 检查并优化 Pome UI 的组件样式和交互动效。"

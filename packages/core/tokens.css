@@ -1,0 +1,45 @@
+:root, [data-pome-theme="light"] {
+  --p-accent: #0668df;
+  --p-text: #191b20;
+  --p-muted: #606571;
+  --p-line: #13182b1a;
+  --p-surface: #fff;
+  --p-soft: #f3f4f7;
+  --p-raised: #fff;
+  --p-field: #fff;
+  --p-track: #70778238;
+  --p-glass: #ffffff94;
+  --p-glint: #ffffff60;
+  --p-rim: #ffffffc9;
+  --p-sheen: #ffffff32;
+  --p-badge-red: #b41f2a;
+  --p-danger: #d72735;
+  --p-positive: #13743e;
+  --p-link: var(--p-accent);
+  --p-toggle: #29bd59;
+  --p-shadow: 0 0 0 1px #1019310b, 0 2px 4px #10193106, 0 10px 32px #1019310d;
+  --p-edge: inset 0 1px 0 #ffffff38, inset 0 0 0 1px #0000000d;
+  --p-font: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --p-ease: cubic-bezier(.2,.8,.2,1);
+}
+[data-pome-theme="light"] { color-scheme: light }
+[data-pome-theme="dark"] {
+  color-scheme: dark;
+  --p-text: #f4f5f8;
+  --p-muted: #b1b5c1;
+  --p-line: #f0f2ff20;
+  --p-surface: #18191d;
+  --p-soft: #24262b;
+  --p-raised: #393b43;
+  --p-field: #212329;
+  --p-track: #c9d1e642;
+  --p-glass: #151c2aca;
+  --p-glint: #b0ceff32;
+  --p-rim: #ffffff38;
+  --p-sheen: #ffffff0f;
+  --p-badge-red: #ff9795;
+  --p-positive: #65da8e;
+  --p-link: #70baff;
+  --p-shadow: 0 0 0 1px #ffffff16, 0 3px 6px #0002, 0 12px 36px #0003;
+  --p-edge: inset 0 1px 0 #ffffff24, inset 0 0 0 1px #ffffff12;
+}

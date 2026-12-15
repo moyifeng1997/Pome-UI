@@ -1,0 +1,18 @@
+{
+  "name": "@pome-ui/vue",
+  "version": "0.6.0",
+  "type": "module",
+  "files": ["dist", "README.en.md"],
+  "main": "./dist/index.js",
+  "types": "./dist/types/vue/src/index.d.ts",
+  "exports": {
+    ".": { "types": "./dist/types/vue/src/index.d.ts", "import": "./dist/index.js" },
+    "./style.css": "./dist/style.css"
+  },
+  "sideEffects": ["**/*.css"],
+  "scripts": {
+    "build": "vite build && vue-tsc --declaration --emitDeclarationOnly && mkdir -p dist/types/core && cp ../core/*.d.ts dist/types/core/ && cat ../core/tokens.css ../core/controls.css ../core/glass.css > dist/style.css"
+  },
+  "peerDependencies": { "vue": "^3.5.0" },
+  "dependencies": { "reka-ui": "^2.8.0" }
+}
