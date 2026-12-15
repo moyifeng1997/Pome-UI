@@ -1,5 +1,3 @@
-export const elementsPackage = 'pome-ui-elements-0.4.0.tgz'
-
 export const markup: Record<string, string> = {
   Navbar: `<pome-navbar label="资料导航" value="book"
   items='[{"value":"book","label":"文档"},{"value":"star","label":"收藏"}]'></pome-navbar>

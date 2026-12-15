@@ -30,6 +30,22 @@ test('首屏分段入场，切歌和配色不会重播整页', async ({page}) =>
   await expect(title).toHaveAttribute('data-plays','1')
 })
 
+test('首页标题跟随鼠标，移出或减少动态效果时归位', async ({page}) => {
+  await page.goto('/')
+  const title = page.getByRole('heading', { name:'Pome UI', exact:true })
+  const offset = () => title.locator('.wordmark').evaluate(el =>
+    el.getBoundingClientRect().left - el.parentElement!.getBoundingClientRect().left)
+  await title.hover({position:{x:20,y:40}})
+  await expect.poll(offset).toBeLessThan(-5)
+  await page.getByRole('link',{name:'快速开始',exact:true}).first().hover()
+  await expect.poll(offset).toBeCloseTo(0)
+  const bounds = await title.boundingBox()
+  await title.hover({position:{x:bounds!.width-20,y:40}})
+  await expect.poll(offset).toBeGreaterThan(5)
+  await page.emulateMedia({reducedMotion:'reduce'})
+  await expect.poll(offset).toBeCloseTo(0)
+})
+
 test('移动导航、筛选卡片、详情和指南分别应用动效', async ({page}) => {
   await page.setViewportSize({width:390,height:844})
   await page.goto('/')

@@ -1,7 +1,15 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-pome-theme="dark">
   <head>
     <meta charset="UTF-8">
+    <script>
+      try {
+        if (localStorage.getItem('pome-theme') === 'light') document.documentElement.dataset.pomeTheme = 'light'
+      } catch { /* Keep the dark default when storage is unavailable. */ }
+    </script>
+    <style>
+      html[data-pome-theme="dark"] { color-scheme: dark; background: var(--p-surface, #18191d) }
+    </style>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Pome UI 是支持原生 JS、React 和 Vue 的 Apple 风格组件库。在线体验组件、查看示例并下载本地安装包。">
     <link rel="icon" type="image/svg+xml" href="./pome.svg?v=2">

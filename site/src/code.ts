@@ -3,7 +3,7 @@ import { isEnglish, t } from './language'
 // The downloadable examples must run without the docs site's translation helper.
 export function exampleCode(source: string) {
   const code = source
-    .replace("import { t } from '../language'\n", '')
+    .replace(/^import \{ t \} from '\.\.?\/language'\r?\n/m, '')
     .replace(/:([\w-]+)="t\('([^']+)'\)"/g, (_, prop, key) => prop + '="' + t(key) + '"')
     .replace(/\{\{ t\('([^']+)'\) \}\}/g, (_, key) => t(key))
     .replace(/\bt\('([^']+)'\)/g, (_, key) => "'" + t(key).replaceAll("'", "\\'") + "'")

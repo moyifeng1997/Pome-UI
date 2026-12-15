@@ -1,12 +1,16 @@
 <script setup lang="ts">
 import { t } from './language'
+import { hues, paper, paperFilter, paperWritable, wallpaperDefaults, wallpaperPreviews } from './lightField'
 import { computed, onMounted, onUnmounted, reactive, ref, watch } from 'vue'
 import { Accessibility, Check, CircleCheck, Ellipsis, Image, PanelBottom, Search, SunMedium, UserRound, ArrowUpRight } from 'lucide-vue-next'
 import { PGlass, PNavbar, PSidebar, PDock, PTabBar, PCommand, PDrawer, PDropdown, PToast, PButton, PSettingRow, PSwitch, PSlider, PInput } from '@pome-ui/vue'
 
+defineProps<{ siteDark: boolean }>()
+defineEmits<{ chooseWallpaper:[index:number, event:MouseEvent] }>()
+
 const sections = [
   { value:'appearance', label:t('外观'), color:'#1474ed', icon:'◐', keywords:t('主题 强调色 深色 浅色 彩色侧栏图标') },
-  { value:'wallpaper', label:t('墙纸'), color:'#04a994', icon:'▧', keywords:t('背景 墙纸亮度') },
+  { value:'wallpaper', label:t('墙纸'), color:'#04a994', icon:'▧', keywords:t('背景 墙纸亮度') + ' ' + t('背景动效') + ' ' + t('液态雾气') },
   { value:'dock', label:t('程序坞'), color:'#7154d7', icon:'▥', keywords:t('图标大小 悬停放大') },
   { value:'access', label:t('辅助功能'), color:'#1672c9', icon:'◎', keywords:t('增强对比度 降低透明度') },
 ]
@@ -23,9 +27,9 @@ const accents = [
   [t('海蓝'),'#0769e8'],[t('紫藤'),'#8650cb'],[t('玫红'),'#cf306e'],[t('珊瑚'),'#ce3641'],
   [t('橙黄'),'#b85b00'],[t('青绿'),'#13845b'],[t('石墨'),'#616671'],
 ]
-const papers = [[t('海蓝'),0],[t('紫藤'),43],[t('蔷薇'),116],[t('薄荷'),-56]] as const
+const papers = [t('海蓝'),t('紫藤'),t('蔷薇'),t('薄荷')]
 const defaults = {
-  name:t('林夏'), mode:'auto', accent:0, wall:0, brightness:100, showDock:true,
+  name:t('林夏'), mode:'dark', accent:0, showDock:true,
   size:46, magnify:true, solid:false, contrast:false, colored:true,
 }
 const storageKey = 'pome-settings-v1'
@@ -51,7 +55,7 @@ const system = matchMedia('(prefers-color-scheme:dark)')
 const systemDark = ref(system.matches)
 const dark = computed(() => prefs.mode === 'auto' ? systemDark.value : prefs.mode === 'dark')
 const accent = computed(() => accents[prefs.accent]?.[1] ?? accents[0][1])
-const filter = computed(() => 'hue-rotate(' + (papers[prefs.wall]?.[1] ?? 0) + 'deg) brightness(' + prefs.brightness + '%)')
+const vStill = wallpaperPreviews()
 const command = ref(false)
 const drawer = ref(false)
 const draft = ref('')
@@ -68,6 +72,7 @@ function choose(value:string) {
     drawer.value = true
   } else if (value === 'reset') {
     Object.assign(prefs,defaults)
+    Object.assign(paper,wallpaperDefaults)
     active.value = 'appearance'
     notify(t('已恢复默认设置'))
   } else if (sections.some(item => item.value === value)) active.value = value
@@ -96,9 +101,8 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <main :aria-label="t('设置中心')" class="desktop" :class="{solid:prefs.solid,contrast:prefs.contrast}"
+  <div role="region" :aria-label="t('设置中心')" class="desktop light-field" :class="{solid:prefs.solid,contrast:prefs.contrast,'dark-field':siteDark}"
     :data-pome-theme="dark?'dark':'light'" :style="{'--p-accent':accent,'--p-toggle':accent}">
-    <div class="backdrop" :style="{filter}"></div>
     <div class="workspace">
       <PGlass class="window" :material="prefs.solid || prefs.contrast ? 'opaque' : 'regular'">
         <div class="rail">
@@ -114,7 +118,7 @@ onUnmounted(() => {
           <PSidebar v-model="active" :label="t('设置分类')" :items="sidebar">
             <template #icon="{item}"><component :is="icons[item.value]" :size="17"/></template>
           </PSidebar>
-          <small class="saved"><CircleCheck :size="14"/>{{ writable?t('偏好保存在此浏览器'):t('偏好仅在本页生效') }}</small>
+          <small class="saved"><CircleCheck :size="14"/>{{ writable && paperWritable?t('偏好保存在此浏览器'):t('偏好仅在本页生效') }}</small>
         </div>
         <div class="panel">
           <PNavbar :heading="current.label" :label="t('设置工具')">
@@ -128,7 +132,11 @@ onUnmounted(() => {
               <h2>{{ t('外观模式') }}</h2>
               <div class="modes" role="group" :aria-label="t('外观模式')">
                 <button v-for="(mode,i) in modes" :key="mode" :aria-pressed="modeIds[i]===prefs.mode" @click="prefs.mode=modeIds[i]">
-                  <span class="mini" :class="['mode-'+i]"><i></i></span>
+                  <span class="mini" :class="['mode-'+i]" aria-hidden="true">
+                    <canvas v-still="i === 1"></canvas>
+                    <canvas v-if="i === 2" v-still="true" class="split"></canvas>
+                    <i></i>
+                  </span>
                   {{ mode }}
                 </button>
               </div>
@@ -146,25 +154,30 @@ onUnmounted(() => {
                 </PSettingRow>
               </div>
               <button class="wall-link" @click="active='wallpaper'">
-                <span class="thumb" :style="{filter}"></span>{{ t('更改墙纸') }} <ArrowUpRight :size="16"/>
+                <canvas v-still="siteDark" class="thumb" aria-hidden="true" :style="{filter:paperFilter}"></canvas>{{ t('更改墙纸') }} <ArrowUpRight :size="16"/>
               </button>
             </template>
             <template v-else-if="active === 'wallpaper'">
-              <h2>{{ t('流动玻璃') }}</h2>
+              <h2>{{ t('液态雾气') }}</h2>
               <div class="papers">
-                <button v-for="([name,hue],i) in papers" :key="name" :aria-pressed="prefs.wall===i" @click="prefs.wall=i">
-                  <span class="thumb" :style="{filter:'hue-rotate('+hue+'deg)'}"></span>{{ name }}
+                <button v-for="(name,i) in papers" :key="name" :aria-pressed="paper.wall===i" @click="$emit('chooseWallpaper', i, $event)">
+                  <canvas v-still="siteDark" class="thumb" aria-hidden="true" :style="{filter:'hue-rotate('+hues[i]+'deg)'}"></canvas>{{ name }}
                 </button>
               </div>
               <div class="group">
-                <PSettingRow :title="t('墙纸亮度')" :description="prefs.brightness+'%'">
-                  <PSlider :label="t('墙纸亮度')" :min="40" :max="120" v-model="prefs.brightness"/>
+                <PSettingRow :title="t('背景动效')">
+                  <span class="motion-switch"><PSwitch :label="t('背景动效')" v-model="paper.animated"/></span>
+                  <small class="motion-note">{{ t('已按系统设置减弱动态效果') }}</small>
+                </PSettingRow>
+                <PSettingRow :title="t('墙纸亮度')" :description="paper.brightness+'%'">
+                  <PSlider :label="t('墙纸亮度')" :min="40" :max="120" v-model="paper.brightness"/>
                 </PSettingRow>
               </div>
             </template>
             <template v-else-if="active === 'dock'">
               <h2>{{ t('程序坞预览') }}</h2>
               <div class="preview">
+                <canvas v-still="siteDark" :style="{filter:paperFilter}" aria-hidden="true"></canvas>
                 <PDock :flat="prefs.solid || prefs.contrast || undefined" interactive :model-value="active" :label="t('预览程序坞')" :items="sections" :still="!prefs.magnify || undefined"
                   :style="{'--p-dock-size':prefs.size+'px'}" @change="choose">
                   <template #icon="{item}"><component :is="icons[item.value]" :size="prefs.size*.58"/></template>
@@ -186,7 +199,7 @@ onUnmounted(() => {
                   <PSwitch :label="t('增强对比度')" v-model="prefs.contrast"/>
                 </PSettingRow>
               </div>
-              <p>{{ t('这里的偏好仅用于设置中心预览，不会更改设备或网站的其他页面。') }}</p>
+              <p>{{ t('墙纸设置与首页同步，其他偏好仅用于设置中心预览。') }}</p>
             </template>
           </div>
         </div>
@@ -208,13 +221,17 @@ onUnmounted(() => {
       </form>
     </PDrawer>
     <PToast v-model:open="toast" :message="message"/>
-  </main>
+  </div>
 </template>
 
 <style scoped>
-.desktop {position:relative;isolation:isolate;display:grid;place-items:center;min-height:calc(100svh - 73px);padding:38px 20px;color:var(--p-text);background:var(--p-soft);--paper:url('/flow.webp')}
-.desktop[data-pome-theme=dark] {--paper:url('/flow-night.webp')}
-.backdrop {position:absolute;inset:0;background:var(--paper) center/cover;z-index:-1}
+.desktop {position:relative;isolation:isolate;display:grid;place-items:center;min-height:100svh;padding:38px 20px;color:var(--p-text)}
+.workspace {margin-top:var(--bar-space)}
+.motion-note {display:none;color:var(--p-muted);text-align:right}
+@media(prefers-reduced-motion:reduce) {
+  .motion-switch {display:none}
+  .motion-note {display:block}
+}
 .workspace {width:min(100%,916px);min-width:0;display:grid;justify-items:center;grid-template-columns:minmax(0,1fr);gap:24px}
 .window {width:100%;display:grid;grid-template-columns:245px minmax(0,1fr);min-height:516px;overflow:hidden;border-radius:26px;padding:0;border:1px solid var(--p-rim);box-shadow:0 2px 5px #09152710,0 18px 64px #1e2f6533,0 0 0 1px #13182b13}
 .rail {padding:25px 16px 20px;display:flex;flex-direction:column;border-right:1px solid var(--p-line);background:color-mix(in srgb,var(--p-soft) 35%,transparent);min-width:0}
@@ -236,10 +253,11 @@ onUnmounted(() => {
 .modes,.papers {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .modes button,.papers button {display:grid;gap:10px;justify-items:center;font-size:13px;border-radius:14px}
 .modes button[aria-pressed=true],.papers button[aria-pressed=true] {font-weight:650;color:var(--p-link)}
-.mini,.thumb {display:block;width:100%;border-radius:13px;box-shadow:var(--p-shadow);background:var(--paper) right center/cover}
-.mini {position:relative;aspect-ratio:1.65;overflow:hidden;background-image:url('/flow.webp')}
-.mode-1 {background-image:url('/flow-night.webp')}
-.mode-2::before {content:'';position:absolute;inset:0;background:url('/flow-night.webp') right center/cover;clip-path:polygon(66% 0,100% 0,100% 100%,35% 100%)}
+.mini,.thumb {display:block;width:100%;border-radius:13px;box-shadow:var(--p-shadow);background:var(--aurora)}
+.mini {position:relative;aspect-ratio:1.65;overflow:hidden}
+.mini canvas,.preview canvas {position:absolute;inset:0;width:100%;height:100%;background:var(--aurora-light)}
+.mode-1 canvas,.mini .split {background:var(--aurora-dark)}
+.mini .split {clip-path:polygon(66% 0,100% 0,100% 100%,35% 100%)}
 .mini i {position:absolute;inset:16% 14%;background:linear-gradient(90deg,#ebeff9c9 28%,#fff 28%);border-radius:7px;box-shadow:0 3px 14px #182a6040,0 0 0 1px #1019311c;overflow:hidden}
 .mini i::before {content:'';position:absolute;inset:22% 8% 16% 37%;background:linear-gradient(var(--p-accent) 0 17%,transparent 17% 41%,#9198b740 41% 54%,transparent 54% 78%,#9198b740 78% 91%,transparent 91%);clip-path:polygon(0 0,53% 0,53% 35%,100% 35%,100% 100%,0 100%)}
 .mini i::after {content:'';position:absolute;top:10%;left:5%;width:5px;height:5px;background:#ff6159;box-shadow:7px 0 #ffbf2e,14px 0 #2bca41;border-radius:50%}
@@ -256,9 +274,11 @@ onUnmounted(() => {
 .wall-link {width:100%;gap:12px;margin-top:14px;padding-block:11px;font-size:14px}
 .wall-link svg {margin-left:auto;color:var(--p-muted)}
 .wall-link .thumb {width:54px;height:34px;border-radius:7px}
-.papers {grid-template-columns:repeat(2,1fr);gap:15px 20px}
-.papers .thumb {height:94px}
-.preview {display:grid;place-items:center;min-height:128px;background:var(--paper) center bottom/cover;border-radius:16px;grid-template-columns:minmax(0,1fr)}
+.papers {grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 20px}
+.papers button {min-width:0;grid-template-columns:minmax(0,1fr)}
+.papers .thumb {height:84px}
+.preview {position:relative;isolation:isolate;display:grid;place-items:center;min-height:128px;border-radius:16px;grid-template-columns:minmax(0,1fr)}
+.preview canvas {background:var(--aurora);z-index:-1;border-radius:inherit}
 .pane p {font-size:13px;color:var(--p-muted);margin-top:16px}
 .solid .rail {background:var(--p-surface)}
 .contrast {--p-muted:var(--p-text);--p-line:color-mix(in srgb,var(--p-text) 34%,transparent)}
@@ -277,7 +297,7 @@ form {gap:22px}
   .panel {padding:22px}
 }
 @media(max-width:760px){
-  .desktop {min-height:calc(100svh - 61px);padding:24px 14px}
+  .desktop {padding:24px 14px}
   .workspace {max-width:530px;gap:20px}
   .window {display:block;min-height:490px}
   .rail,.desktop-dock {display:none}

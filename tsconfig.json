@@ -7,7 +7,7 @@
     "strict": true,
     "skipLibCheck": true,
     "types": ["vite/client", "node"],
-    "paths": { "@pome-ui/motion": ["./packages/motion/src/index.d.ts"], "@pome-ui/vue": ["./packages/vue/src/index.ts"], "@pome-ui/vue/style.css": ["./packages/vue/src/style.css"] }
+    "paths": { "@pome-ui/effects": ["./packages/effects/src/index.ts"], "@pome-ui/motion": ["./packages/motion/src/index.d.ts"], "@pome-ui/vue": ["./packages/vue/src/index.ts"], "@pome-ui/vue/style.css": ["./packages/vue/src/style.css"] }
   },
   "include": ["site/src", "packages/vue/src", "packages/elements/src", "packages/motion/src", "*.ts", "tests"]
 }

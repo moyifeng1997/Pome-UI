@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Roam · 旅行发现</title>
+<style>
+  * {box-sizing:border-box}
+  body {margin:0;background:var(--p-surface,#fff);color:var(--p-text,#20202a);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+  header,nav,.filters,.info,.logo {display:flex;align-items:center;gap:10px}
+  header,.info {justify-content:space-between}
+  header {padding:19px 0}
+  .logo {font-size:23px;font-weight:770;letter-spacing:-1px}
+  h1,h2,p {margin:0}
+  button {color:inherit;font:inherit;background:none;border:0;cursor:pointer;padding:0}
+  button:focus-visible {outline:3px solid #2583ff;outline-offset:3px}
+  nav button,.filters button {font-size:14px;font-weight:550;padding:9px 16px;border-radius:100px}
+  nav button[aria-pressed=true] {color:var(--p-link);background:#2188ff12}
+  .banner {position:relative;isolation:isolate;overflow:hidden;border-radius:24px;color:#fff;background:#183453;padding:clamp(24px,4vw,48px)}
+  .banner svg {position:absolute;inset:0;width:100%;height:100%;z-index:-2}
+  .banner::after {content:"";position:absolute;inset:0;background:linear-gradient(90deg,#111c36d9,transparent 85%);z-index:-1}
+  h1 {font-size:clamp(26px,4vw,42px);letter-spacing:-.045em;line-height:1.16;max-width:16ch}
+  .banner p {font-size:14px;margin:10px 0 22px}
+  .banner button {font-size:14px;font-weight:600;color:#172136;background:white;border-radius:25px;padding:11px 19px}
+  .filters {flex-wrap:wrap;gap:6px}
+  .filters button {background:var(--p-soft);padding:8px 15px}
+  .filters button[aria-pressed=true] {background:var(--p-text);color:var(--p-surface)}
+  .cover {width:100%;display:block;overflow:hidden;border-radius:18px}
+  .cover svg {width:100%;height:160px;display:block}
+  h2 {font-size:17px;letter-spacing:-.4px}
+  .info {margin-top:12px}
+  .info p {font-size:13px;color:var(--p-muted);margin-top:3px}
+  .save {width:40px;height:40px;display:grid;place-items:center;border-radius:50%;background:var(--p-soft)}
+  .save[aria-pressed=true] {color:#ed355d;background:#ff416115}
+  .save[aria-pressed=true] svg {fill:currentColor}
+  #routes {padding-bottom:38px}
+  #bottom {display:none}
+  #detail-art {margin:12px 0 18px}
+  @media(max-width:600px) {
+    header {padding:13px 0}
+    nav {display:none}
+    #bottom {display:block;position:fixed;bottom:max(12px,env(safe-area-inset-bottom));left:12px;right:12px}
+    #routes {padding-bottom:100px}
+    .filters button {font-size:13px;padding:8px 12px}
+    .banner p {max-width:22ch}
+    .banner::after {background:linear-gradient(90deg,#111c36c9,#111c3633)}
+  }
+</style>
+</head>
+<body>
+<!-- Self-contained illustrations. Replace the cover SVGs with your own images. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#6281cb"/><stop offset=".6" stop-color="#ffaf93"/><stop offset="1" stop-color="#ffe4a9"/>
+    </linearGradient>
+    <symbol id="ridge" viewBox="0 0 800 260" preserveAspectRatio="xMidYMid slice">
+      <path fill="url(#sky)" d="M0 0H800V260H0z"/>
+      <circle cx="559" cy="112" r="57" fill="#fff0bb"/>
+      <path fill="#aa748c" d="M0 140L124 40 280 137 368 81 426 123 460 103 553 165 687 93 800 145V260H0Z"/>
+      <path fill="#69568b" d="M0 166L182 84 407 184 490 140 555 177 706 111 800 47V260H0Z"/>
+      <path fill="#373e71" d="M0 108L188 159 327 140 580 225 717 149 800 135V260H0Z"/>
+      <path fill="#1b294d" d="M0 173L281 222 380 199 570 253 800 154V260H0Z"/>
+    </symbol>
+    <symbol id="shore" viewBox="0 0 800 260" preserveAspectRatio="xMidYMid slice">
+      <path fill="#8ad9f1" d="M0 0H800V260H0z"/>
+      <circle cx="491" cy="85" r="45" fill="#fffad7"/>
+      <path fill="#1d91bd" d="M0 116H800V260H0z"/>
+      <path fill="#4ad1cc" d="M0 150Q200 224 489 159T800 126V260H0Z"/>
+      <path fill="#fff" d="M360 74L310 141H360ZM367 101V141H396Z"/>
+      <path fill="#15436a" d="M306 147H404L382 158H322Z"/>
+      <path fill="#ffe0ad" stroke="#ddfffa" stroke-width="9" d="M-12 178Q170 257 465 203T812 184V280H-12Z"/>
+    </symbol>
+    <symbol id="lake" viewBox="0 0 800 260" preserveAspectRatio="xMidYMid slice">
+      <path fill="#b5dddb" d="M0 0H800V260H0z"/>
+      <path fill="#5f9690" d="M0 138L213 37 307 106 433 13 620 139 800 46V260H0Z"/>
+      <path fill="#f4ffff" d="M370 60L433 13 508 63 453 44 435 60 420 39Z"/>
+      <path fill="#277173" d="M0 17L318 129 455 160 800 21V260H0Z"/>
+      <path fill="#58b4ac" d="M0 154H800V260H0z"/>
+      <path fill="#173f4b" d="M0 60L260 154 304 162 212 179 322 213 0 260ZM800 85L576 180 643 189 480 260H800Z"/>
+      <path stroke="#dbf4d9" stroke-width="3" d="M367 191h67m-36 21h84m-130 17h67"/>
+    </symbol>
+  </defs>
+</svg>
+<pome-container max-width="1120" padding="4%">
+  <header>
+    <div class="logo">
+      <svg viewBox="0 0 32 32" width="31" height="31" aria-hidden="true">
+        <circle cx="16" cy="16" r="16" fill="#087aff"/><path d="M7 24L13 13 25 7 19 19Z" fill="white"/>
+        <circle cx="16" cy="16" r="2" fill="#087aff"/>
+      </svg> Roam
+    </div>
+    <nav aria-label="旅行导航">
+      <button data-view="all" aria-pressed="true">发现</button>
+      <button data-view="saved" aria-pressed="false">我的收藏</button>
+    </nav>
+  </header>
+  <pome-stack gap="22">
+    <section class="banner">
+      <svg aria-hidden="true"><use href="#ridge"/></svg>
+      <h1>周末去看日落</h1>
+      <p>周末的山脊步道通向最美的晚霞。</p>
+      <button id="featured">查看路线 →</button>
+    </section>
+    <div class="filters" role="group" aria-label="路线分类"></div>
+    <pome-grid id="routes" min-width="230" gap="22"></pome-grid>
+    <pome-empty id="empty" heading="暂无路线" description="试试其他分类或收藏一条路线" hidden></pome-empty>
+  </pome-stack>
+  <pome-tab-bar id="bottom" label="旅行导航"></pome-tab-bar>
+</pome-container>
+<template id="card">
+  <article>
+    <button class="cover"><svg aria-hidden="true"><use/></svg></button>
+    <div class="info">
+      <div><h2></h2><p></p></div>
+      <button class="save">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+          <path d="M12 21C4 15 2 12 2 8a5.5 5.5 0 0 1 10-3 5.5 5.5 0 0 1 10 3c0 4-2 7-10 13Z"/>
+        </svg>
+      </button>
+    </div>
+  </article>
+</template>
+<pome-dialog id="detail">
+  <div id="detail-art" class="cover"><svg aria-hidden="true"><use/></svg></div>
+  <pome-button id="toggle"></pome-button>
+</pome-dialog>
+<script src="./pome.js"></script>
+<script>
+  const routes = [
+    {id:'ridge', title:'山脊落日', type:'山野', length:'5.2 km', stops:'松林步道 → 山脊观景台 → 晚霞营地'},
+    {id:'shore', title:'白沙海岸', type:'海岸', length:'3.6 km', stops:'灯塔 → 白沙湾 → 帆船码头'},
+    {id:'lake', title:'雪山倒影', type:'湖泊', length:'7.4 km', stops:'湖畔木栈道 → 云杉林 → 镜湖'}
+  ]
+  const byId = id => document.getElementById(id)
+  const key = 'roam.saved.v1'
+  const favorites = new Set()
+  try {
+    const ids = JSON.parse(localStorage.getItem(key) || '[]')
+    for (const id of ids) favorites.add(id)
+  } catch {}
+  let view = 'all'
+  let category = '全部'
+  const bottom = byId('bottom')
+  bottom.items = [{label:'发现', value:'all', icon:'◎'}, {label:'我的收藏', value:'saved', icon:'♡'}]
+  bottom.addEventListener('change', event => navigate(event.detail))
+  document.querySelectorAll('nav button').forEach(button => button.onclick = () => navigate(button.dataset.view))
+  function navigate(next) {
+    view = bottom.value = next
+    category = '全部'
+    document.querySelectorAll('nav button').forEach(button => button.setAttribute('aria-pressed',button.dataset.view === view))
+    document.querySelector('.banner').hidden = view === 'saved'
+    render()
+  }
+  for (const type of ['全部', ...new Set(routes.map(route => route.type))]) {
+    const button = document.createElement('button')
+    button.textContent = type
+    button.onclick = () => { category = type; render() }
+    document.querySelector('.filters').append(button)
+  }
+  function toggle(id) {
+    if (favorites.has(id)) favorites.delete(id)
+    else favorites.add(id)
+    try { localStorage.setItem(key,JSON.stringify([...favorites])) } catch {}
+    render()
+  }
+  function openRoute(route) {
+    const dialog = byId('detail')
+    dialog.setAttribute('heading',route.title)
+    dialog.setAttribute('description',route.stops)
+    dialog.querySelector('use').setAttribute('href','#' + route.id)
+    byId('toggle').textContent = favorites.has(route.id) ? '取消收藏' : '加入收藏'
+    byId('toggle').onclick = () => { toggle(route.id); dialog.close() }
+    dialog.showModal()
+  }
+  byId('featured').onclick = () => openRoute(routes[0])
+  function render() {
+    document.querySelectorAll('.filters button').forEach(button => button.setAttribute('aria-pressed',button.textContent === category))
+    const grid = byId('routes')
+    grid.replaceChildren()
+    for (const route of routes) {
+      if (view === 'saved' && !favorites.has(route.id)) continue
+      if (category !== '全部' && category !== route.type) continue
+      const card = byId('card').content.cloneNode(true)
+      card.querySelector('h2').textContent = route.title
+      card.querySelector('p').textContent = route.type + ' · ' + route.length
+      card.querySelector('use').setAttribute('href','#'+route.id)
+      card.querySelector('.cover').setAttribute('aria-label',route.title)
+      card.querySelector('.cover').onclick = () => openRoute(route)
+      const save = card.querySelector('.save')
+      save.setAttribute('aria-label','收藏 · ' + route.title)
+      save.setAttribute('aria-pressed',favorites.has(route.id))
+      save.onclick = () => toggle(route.id)
+      grid.append(card)
+    }
+    byId('empty').hidden = grid.childElementCount > 0
+  }
+  navigate('all')
+</script>
+</body>
+</html>

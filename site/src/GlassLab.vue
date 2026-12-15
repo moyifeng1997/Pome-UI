@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { t } from './language'
+import { glassCode } from './glassCode'
 import { computed, ref } from 'vue'
 import { ArrowLeft, Check, Layers, RotateCcw } from 'lucide-vue-next'
 import { PGlass, PSegmented, PSlider, PSwitch } from '@pome-ui/vue'
@@ -24,36 +25,7 @@ const radius = ref(28)
 const interactive = ref(true)
 const lit = computed(() => interactive.value && surface.value[1] !== 'opaque')
 const language = ref(t('原生 JS'))
-const source = computed(() => {
-  const attrs = 'material="' + surface.value[1] + '" tint="' + tints[tint.value][1] + '"' + (lit.value ? ' interactive' : '')
-  const style = '--p-glass-radius: ' + radius.value + 'px'
-  if (language.value === 'Vue') return `<script setup>
-import { PGlass } from '@pome-ui/vue'
-import '@pome-ui/vue/style.css'
-<\/script>
-
-<template>
-  <PGlass ${attrs}
-    style="${style}">
-    <strong>Liquid Glass</strong>
-  </PGlass>
-</template>`
-  if (language.value === 'React 19') return `import '@pome-ui/elements'
-
-export default function Example() {
-  return (
-    <pome-glass ${attrs}
-      style={{ '--p-glass-radius': '${radius.value}px' }}>
-      <strong>Liquid Glass</strong>
-    </pome-glass>
-  )
-}`
-  return `<script src="./pome.js"><\/script>
-<pome-glass ${attrs}
-  style="${style}">
-  <strong>Liquid Glass</strong>
-</pome-glass>`
-})
+const source = computed(() => glassCode(language.value, surface.value[1], tints[tint.value][1], radius.value, lit.value))
 function reset() {
   selected.value = t('标准')
   tint.value = scene.value = 0

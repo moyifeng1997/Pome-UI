@@ -23,7 +23,7 @@ test('材质、染色、圆角和代码同步更新，支持键盘与窄屏', as
   await expect(code).toContainText('<PGlass material="thin"')
   await page.getByRole('button',{name:'日落'}).click()
   await expect(page.locator('.artboard')).toHaveCSS('background-image',/cover.svg/)
-  await page.getByLabel('切换深色模式').click()
+  await page.getByLabel('切换浅色模式').click()
   for (const [name,blur] of [['超薄',5],['厚实',38]] as const) {
     await materials.getByText(name).click()
     await expect(panel).toHaveCSS('backdrop-filter',new RegExp(blur+'px'))

@@ -10,7 +10,7 @@ const { track, index, playing, play, pause, elapsed, time, duration, volume, cha
 const liked = ref([false,false,false])
 const wifi = ref(true)
 const bluetooth = ref(true)
-const brightness = defineModel<number>('brightness',{default:78})
+const brightness = defineModel<number>('brightness',{default:100})
 const date = ref(new Date())
 const strip = ref<HTMLElement>()
 const slide = ref(0)
@@ -65,7 +65,7 @@ function onScroll() {
         <template #icon><span v-feedback="bluetooth" class="option-icon" :class="{off: !bluetooth}"><Bluetooth v-if="bluetooth"/><BluetoothOff v-else /></span></template>
         <PSwitch v-model="bluetooth" :label="t('蓝牙')"/>
       </PSettingRow>
-      <label><Sun :size="19"/><PSlider v-model="brightness" :label="t('背景亮度')"/></label>
+      <label><Sun :size="19"/><PSlider v-model="brightness" :min="40" :max="120" :label="t('背景亮度')"/></label>
       <label><Volume2 v-if="volume" :size="19"/><VolumeX v-else :size="19"/><PSlider v-model="volume" :label="t('音量')"/></label>
     </PCard>
     <PCard glass interactive class="dates"><PCalendar v-model="date" /></PCard>

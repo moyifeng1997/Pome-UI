@@ -4,8 +4,7 @@ import { ref } from 'vue'
 import { ArrowUpRight, Download } from 'lucide-vue-next'
 import { PSegmented } from '@pome-ui/vue'
 import Snippet from './Snippet.vue'
-import { directory } from './directory'
-import { elementsPackage } from './native'
+import { directory, elementsPackage } from './directory'
 
 const mode = ref(t('原生 JS'))
 const demos = [t('原生 JS'), 'React 19', 'Vue 3']

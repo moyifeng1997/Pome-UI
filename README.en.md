@@ -11,13 +11,14 @@ corepack pnpm install --frozen-lockfile
 corepack pnpm dev
 ```
 
-Open the URL printed in the terminal. Visit `/#/guide` for installation instructions or `/#/components` to try the components. The development command builds all three packages first. To build just the libraries, run `corepack pnpm build:lib`. Copy the script or archive you need from `site/public/` to your project.
+Open the URL printed in the terminal. Visit `/#/guide` for installation instructions or `/#/components` to try the components. The development command builds all four packages first. To build just the libraries, run `corepack pnpm build:lib`. Copy the script or archive you need from `site/public/` to your project.
 
 | Use case | Integration guide | Local archive |
 | --- | --- | --- |
 | Custom elements in HTML, React 19 or Vue 3 | [@pome-ui/elements](packages/elements/README.en.md) | `pome-ui-elements-0.4.0.tgz` |
 | Vue 3.5+ components, slots and two-way binding | [@pome-ui/vue](packages/vue/README.en.md) | `pome-ui-vue-0.6.0.tgz` |
 | Standalone animations, gestures and parallax | [@pome-ui/motion](packages/motion/README.en.md) | `pome-ui-motion-0.4.0.tgz` |
+| Three.js liquid mist with Canvas fallback | [@pome-ui/effects](packages/effects/README.en.md) | `pome-ui-effects-0.1.0.tgz` |
 
 ## English and Chinese
 
@@ -142,6 +143,7 @@ The repository pins pnpm 10.28.2. The home page includes a music player, Control
 | `packages/core` | Shared JavaScript and theme styles |
 | `packages/elements/src` | Custom elements and declarations. Run `corepack pnpm build:elements` to refresh the script and archive. |
 | `packages/motion/src` | Motion code and declarations. Run `corepack pnpm build:motion` to refresh both formats. |
+| `packages/effects/src` | Optional mist background. Run `corepack pnpm build:effects` to refresh the package. |
 | `packages/vue/src` | Vue components and exports |
 | `site/src/examples` | Live examples and the source displayed in the docs |
 | `site/src/directory.ts`, `catalog.ts`, `api.ts` | Searchable directory, example loader and API descriptions |
@@ -186,6 +188,15 @@ const enabled = ref(true)
 Set `data-pome-theme="dark"` on `<html>` for dark mode. Customize `--p-accent`, `--p-surface` and `--p-text` to match your design.
 
 ## Responsive layouts
+
+Choose **Templates** to preview or download two standalone pages. Open a downloaded HTML file offline with Pome UI, styles and artwork included. If you copy the page source, place `pome.js` next to the HTML file.
+
+| Page | Layout and interactions | Customization |
+| --- | --- | --- |
+| `/#/templates/admin` Admin dashboard | Collapsible sidebar, mobile drawer, order search, sorting and pagination | Edit `orders` to populate the metrics and customer list |
+| `/#/templates/discover` Travel discovery | Responsive cards, filters, trip details, favorites and bottom navigation | Edit `routes` and the inline SVGs. Favorites are stored in the browser. |
+
+The templates use local sample data. Connect your own API and authentication service for production use.
 
 Open `/#/layout` to adjust container width, column count and gaps. The preview width applies only to the demo. The copied code adapts to your container.
 

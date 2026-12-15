@@ -11,13 +11,14 @@ corepack pnpm install --frozen-lockfile
 corepack pnpm dev
 ```
 
-打开终端显示的网址，进入 `/#/guide` 查看安装指南，或在 `/#/components` 试用组件。开发命令会先构建三个包，也可以单独运行 `corepack pnpm build:lib`。将 `site/public/` 中所需的脚本或安装包复制到你的项目。
+打开终端显示的网址，进入 `/#/guide` 查看安装指南，或在 `/#/components` 试用组件。开发命令会先构建四个包，也可以单独运行 `corepack pnpm build:lib`。将 `site/public/` 中所需的脚本或安装包复制到你的项目。
 
 | 使用场景 | 接入指南 | 本地安装包 |
 | --- | --- | --- |
 | HTML、React 19 或 Vue 3 的原生标签 | [@pome-ui/elements](packages/elements/README.md) | `pome-ui-elements-0.4.0.tgz` |
 | Vue 3.5+ 的组件、插槽与双向绑定 | [@pome-ui/vue](packages/vue/README.md) | `pome-ui-vue-0.6.0.tgz` |
 | 独立动画、手势与视差 | [@pome-ui/motion](packages/motion/README.md) | `pome-ui-motion-0.4.0.tgz` |
+| Three.js 液态雾气背景与 Canvas 回退 | [@pome-ui/effects](packages/effects/README.md) | `pome-ui-effects-0.1.0.tgz` |
 
 ## 中英文切换
 
@@ -136,6 +137,7 @@ corepack pnpm dev
 - `packages/core` 存放两个入口共享的 JavaScript 逻辑与主题样式。
 - `packages/elements/src` 存放原生自定义元素和类型声明。运行 `corepack pnpm build:elements` 刷新独立脚本与安装包。
 - `packages/motion/src` 存放动画库与类型声明。运行 `corepack pnpm build:motion` 刷新脚本与模块包。
+- `packages/effects/src` 存放可选的液态雾气背景模块。运行 `corepack pnpm build:effects` 刷新安装包。
 - `packages/vue/src` 存放原有 Vue 组件与导出入口。
 - `site/src/examples` 存放可运行的单文件示例，同时用于文档代码展示。
 - `site/src/directory.ts` 维护组件目录，首页搜索复用这份数据。组件文档通过 `site/src/catalog.ts` 加载示例和源码，参数说明在 `site/src/api.ts`。
@@ -180,6 +182,15 @@ const enabled = ref(true)
 在 `<html>` 上设置 `data-pome-theme="dark"` 启用深色主题。可通过 CSS 变量 `--p-accent`、`--p-surface`、`--p-text` 等定制外观。
 
 ## 响应式布局
+
+在导航栏选择「模板」，可以预览并下载两套独立页面。下载的 HTML 已内嵌 Pome UI、样式和插图，双击即可离线打开。如果选择复制页面源码，请将 `pome.js` 放在 HTML 旁边。
+
+| 页面 | 示例内容 | 替换数据 |
+| --- | --- | --- |
+| `/#/templates/admin` 管理后台 | 折叠侧栏、移动端抽屉、订单搜索、排序与分页 | 编辑 `orders`，统计卡片与客户列表根据订单生成 |
+| `/#/templates/discover` 旅行发现 | 响应式卡片、分类、路线详情、收藏与底部导航 | 编辑 `routes` 与内嵌 SVG，收藏记录保存在当前浏览器 |
+
+模板使用本地示例数据。接入实际业务时，需要自行连接数据接口与身份认证服务。
 
 启动后打开 `/#/layout`，可以调节容器宽度、列数和间距，并复制当前配置。示例中的宽度只控制预览区域，不会固定复制后的页面宽度。
 

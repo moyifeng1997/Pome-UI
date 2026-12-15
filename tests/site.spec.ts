@@ -1,7 +1,9 @@
 import { test, expect } from '@playwright/test'
 
 test('首页交互与主题', async ({page}) => {
+  await page.emulateMedia({ colorScheme: 'light' })
   await page.goto('/')
+  await expect(page.locator('html')).toHaveAttribute('data-pome-theme', 'dark')
   await expect(page.locator('.swatches')).toBeInViewport({ ratio: 1 })
   const wifi = page.getByRole('switch', { name: 'Wi-Fi' })
   await expect(wifi).toBeChecked()
@@ -14,6 +16,9 @@ test('首页交互与主题', async ({page}) => {
   await page.getByLabel('暂停').click()
   await page.getByLabel('紫藤').click()
   await expect(page.locator('.wallpaper')).toHaveCSS('filter', /42deg/)
+  await page.getByLabel('切换浅色模式').click()
+  await page.reload()
+  await expect(page.locator('html')).toHaveAttribute('data-pome-theme', 'light')
   await page.getByLabel('切换深色模式').click()
   await page.reload()
   await expect(page.locator('html')).toHaveAttribute('data-pome-theme', 'dark')
@@ -91,7 +96,7 @@ test('分类筛选支持键盘，保存按钮加载时不改变宽度', async ({
 test('深色组件和移动布局尊重减少动态效果偏好', async ({page}, testInfo) => {
   await page.emulateMedia({reducedMotion:'reduce'})
   await page.goto('/#/components')
-  await page.getByLabel('切换深色模式').click()
+  await expect(page.locator('html')).toHaveAttribute('data-pome-theme','dark')
   await expect(page.locator('.gallery-tools i')).toHaveCSS('transition-duration','0s')
   if (testInfo.project.name === 'chromium') {
     await page.screenshot({path:testInfo.outputPath('dark.png')})
@@ -208,7 +213,7 @@ test('数据分类、窄屏滚动和深色表格', async ({page},testInfo) => {
   await page.goto('/#/components')
   await page.getByText('数据', {exact:true}).click()
   await expect(page.locator('.grid article')).toHaveCount(6)
-  await page.getByLabel('切换深色模式').click()
+  await expect(page.locator('html')).toHaveAttribute('data-pome-theme','dark')
   await page.locator('a[href="#/components/Table"]').click()
   const scroller = page.locator('.detail .p-table-scroll')
   await expect(scroller).toBeVisible()

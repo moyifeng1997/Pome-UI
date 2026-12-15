@@ -5,28 +5,27 @@ import { ArrowRight, ChevronRight, Search, Moon, Sun, Menu, X } from 'lucide-vue
 import { PDialog, PKbd, PInput, PBadge } from '@pome-ui/vue'
 import { vFeedback, vMarker, vMenu, vPage } from './siteMotion'
 import { directory, version } from './directory'
-import HomePage from './HomePage.vue'
+import SiteStage from './SiteStage.vue'
 
 const GlassLab = defineAsyncComponent(() => import('./GlassLab.vue'))
-const Settings = defineAsyncComponent(() => import('./Settings.vue'))
 const ComponentDocs = defineAsyncComponent(() => import('./ComponentDocs.vue'))
 const GuidePage = defineAsyncComponent(() => import('./GuidePage.vue'))
 const LayoutLab = defineAsyncComponent(() => import('./LayoutLab.vue'))
+const TemplateLab = defineAsyncComponent(() => import('./TemplateLab.vue'))
 const MotionLab = defineAsyncComponent(() => import('./MotionLab.vue'))
 const nav = [
   { id: '', title: t('首页') }, { id: 'guide', title: t('使用指南') },
-  { id: 'components', title: t('组件') }, { id: 'motion', title: t('动画库') }, { id: 'settings', title: t('设置中心') }, { id: 'changelog', title: t('更新日志') },
+  { id: 'components', title: t('组件') }, { id: 'templates', title: t('模板') },
+  { id: 'motion', title: t('动画库') }, { id: 'settings', title: t('设置中心') }, { id: 'changelog', title: t('更新日志') },
 ]
 const emit = defineEmits<{ switchLanguage: [] }>()
 const languageLabel = isEnglish ? '切换到中文' : 'Switch to English'
-const wallpaper = ref(0)
-const brightness = ref(78)
-const dark = ref(localStorage.getItem('pome-theme') === 'dark')
+const dark = ref(document.documentElement.dataset.pomeTheme === 'dark')
 watch(dark, value => {
   const theme = value ? 'dark' : 'light'
   document.documentElement.dataset.pomeTheme = theme
-  localStorage.setItem('pome-theme', theme)
-},{ immediate: true })
+  try { localStorage.setItem('pome-theme', theme) } catch { /* Session only. */ }
+})
 
 const menu = ref(false)
 const search = ref(false)
@@ -85,13 +84,13 @@ watch(search, () => { term.value = ''; menu.value = false })
       </div>
     </div>
   </header>
-  <HomePage v-if="!page" v-model:wallpaper="wallpaper" v-model:brightness="brightness" />
-  <Settings v-else-if="page === 'settings'" />
+  <SiteStage v-if="!page || page === 'settings'" :dark="dark" :settings="page === 'settings'" />
   <main v-else v-page="path" class="content">
     <ComponentDocs v-if="page === 'components'" :name="path.split('/')[1]" />
     <MotionLab v-else-if="page === 'motion'" :section="path.split('/')[1]" />
     <GlassLab v-else-if="page === 'glass'"/>
     <LayoutLab v-else-if="page === 'layout'" :initial="path.split('/')[1]" />
+    <TemplateLab v-else-if="page === 'templates'" :slug="path.split('/')[1]" />
     <GuidePage v-else-if="page === 'guide'" />
     <article v-else-if="page==='changelog'" class="article">
       <h1>{{ t('更新日志') }}</h1>

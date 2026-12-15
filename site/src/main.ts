@@ -4,7 +4,8 @@ import './site.css'
 import App from './App.vue'
 import { setLanguage } from './language'
 
-const english = ref(localStorage.getItem('pome-lang') === 'en')
+const english = ref(false)
+try { english.value = localStorage.getItem('pome-lang') === 'en' } catch { /* Default to Chinese. */ }
 const meta = document.querySelector<HTMLMetaElement>('meta[name="description"]')
 const originalDescription = meta?.content || ''
 
@@ -17,7 +18,7 @@ function applyLanguage() {
 function switchLanguage() {
   english.value = !english.value
   applyLanguage()
-  localStorage.setItem('pome-lang', document.documentElement.lang)
+  try { localStorage.setItem('pome-lang', document.documentElement.lang) } catch { /* Session only. */ }
 }
 
 applyLanguage()

@@ -79,7 +79,10 @@ ${body}
 
 <template>
   <div class="lab">
-    <a href="#/components" class="link"><ArrowLeft :size="16"/> {{ t('全部组件') }}</a>
+    <div class="entry">
+      <a href="#/components" class="link"><ArrowLeft :size="16"/> {{ t('全部组件') }}</a>
+      <a href="#/templates" class="link">{{ t('页面模板') }} <ArrowRight :size="16"/></a>
+    </div>
     <header>
       <h1>{{ t('响应式布局') }}</h1>
       <PSegmented v-model="mode" :label="t('布局模式')" :options="modes" />
@@ -126,11 +129,25 @@ ${body}
       <a class="link" :href="'#/components/'+target">P{{ target }} {{ t('文档') }} <ArrowRight :size="15"/></a>
     </div>
     <Snippet :code="code" />
+    <h2>{{ t('用布局搭建完整页面') }}</h2>
+    <PGrid :min-width="260" :gap="16">
+      <a class="example" href="#/templates/admin">
+        <strong>{{ t('管理后台') }} <ArrowRight :size="17"/></strong>
+        {{ t('可折叠侧栏、移动抽屉和订单表格') }}
+      </a>
+      <a class="example" href="#/templates/discover">
+        <strong>{{ t('旅行发现') }} <ArrowRight :size="17"/></strong>
+        {{ t('自适应卡片、路线详情和底部导航') }}
+      </a>
+    </PGrid>
   </div>
 </template>
 
 <style scoped>
 .lab { max-width:1000px; margin:auto }
+.entry,.example strong {display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.example {display:grid;gap:7px;padding:22px;border-radius:18px;background:var(--p-soft);font-size:14px;color:var(--p-muted)}
+.example strong {font-size:17px;color:var(--p-link)}
 header,.code-head { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:18px; margin-top:24px }
 .lab .code-head h2 { margin:0 }
 .lab-panel { border-radius:24px; box-shadow:var(--p-shadow); overflow:hidden }

@@ -5,6 +5,8 @@ import { defineConfig } from 'vitest/config'
 export default defineConfig({
   root: 'site',
   base: './',
+  // Discover lazy and demo dependencies together to avoid reloading open previews.
+  optimizeDeps: { include: ['react', 'react-dom/client', '@pome-ui/effects > three'] },
   plugins: [vue({ template: { compilerOptions: {
     isCustomElement: tag => tag.startsWith('pome-'),
   } } })],
@@ -16,6 +18,7 @@ export default defineConfig({
   },
   resolve: {
     alias: [
+      { find: '@pome-ui/effects', replacement: resolve('packages/effects/src/index.ts') },
       { find: '@pome-ui/motion', replacement: resolve('packages/motion/src/index.js') },
       { find: '@pome-ui/vue/style.css', replacement: resolve('packages/vue/src/style.css') },
       { find: '@pome-ui/vue', replacement: resolve('packages/vue/src/index.ts') },

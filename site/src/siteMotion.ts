@@ -1,5 +1,5 @@
 import type { ObjectDirective } from 'vue'
-import { animate, inView, parallax, sharedElement, type MotionHandle, type Preset } from '@pome-ui/motion'
+import { animate, inView, magnetic, parallax, sharedElement, type MotionHandle, type Preset } from '@pome-ui/motion'
 
 const entering = [
   { opacity: 0, translate: '0 10px' },
@@ -13,21 +13,34 @@ function stop(node: HTMLElement) {
   disposers.delete(node)
 }
 
+export const vReveal: ObjectDirective<HTMLElement> = {
+  mounted(node) {
+    disposers.set(node, inView(node, entering, { duration: 320 }))
+  },
+  unmounted: stop,
+}
+
 export const vHome: ObjectDirective<HTMLElement> = {
   mounted(root) {
     const hero = animate(root.querySelectorAll('.intro > *'), [
       { opacity: 0, translate: '0 16px' }, { opacity: 1, translate: '0 0' },
     ], { duration: 440, stagger: 50 })
+    // Keep the heading as a stationary hit area while its text follows the pointer.
+    const releaseTitle = matchMedia('(hover: hover) and (pointer: fine)').matches
+      ? magnetic(root.querySelector<HTMLElement>('.wordmark')!, { distance: 14 })
+      : undefined
     const cards = animate(root.querySelectorAll('.widgets > .p-card'), [
       { opacity: 0, scale: .96, translate: '0 24px' },
       { opacity: 1, scale: 1, translate: '0 0' },
     ], { duration: 510, delay: 180, stagger: matchMedia('(max-width:760px)').matches ? 0 : 55 })
     const swatches = animate(root.querySelectorAll('.swatches, .pages'), 'fadeIn', { duration: 280, delay: 340 })
-    const sky = animate(root.querySelectorAll('.wallpaper'), [{ scale: 1.055 }, { scale: 1 }], { duration: 980 })
-    const detach = parallax(root.querySelector<HTMLElement>('.scenery')!, {
+    const stage = root.closest('.ambient')!
+    const sky = animate(stage.querySelectorAll('.wallpaper'), [{ scale: 1.055 }, { scale: 1 }], { duration: 980 })
+    const detach = parallax(stage.querySelector<HTMLElement>('.scenery')!, {
       container: document.documentElement, range: 1000, distance: 300,
     })
     disposers.set(root, () => {
+      releaseTitle?.()
       detach()
       for (const group of [hero, cards, swatches, sky]) group.cancel()
     })

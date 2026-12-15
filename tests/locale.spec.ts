@@ -26,7 +26,9 @@ test('语言切换保留路由和偏好，支持双语搜索和独立示例代�
 test('窄屏英文页面和动效示例可以完整显示', async ({ page }) => {
   await page.setViewportSize({width:320,height:740})
   await page.goto('/')
+  await expect(page.getByText('少写界面代码，快速开发个人项目。')).toBeInViewport()
   await page.getByRole('button', {name:'Switch to English'}).click()
+  await expect(page.getByText('Build side projects faster with less UI code.')).toBeInViewport()
   await page.getByRole('link', {name:'Browse components'}).click()
   await expect(page.locator('.grid article')).toHaveCount(39)
   await page.getByText('Forms', {exact:true}).click()

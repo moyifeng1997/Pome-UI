@@ -1,0 +1,8 @@
+.light-field {
+  --aurora-light: radial-gradient(ellipse 84% 105% at 96% 6%,#ffffff8c,#ffffffca 60%,#fff 100%),
+    var(--pome-blue);
+  --aurora-dark: radial-gradient(ellipse 84% 105% at 96% 6%,#030d218c,#050e22d9 64%,#030915 100%),
+    var(--pome-blue);
+  --aurora: var(--aurora-light);
+}
+.light-field.dark-field { --aurora: var(--aurora-dark) }
