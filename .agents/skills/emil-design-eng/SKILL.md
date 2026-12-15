@@ -9,10 +9,10 @@ description: Apply Emil Kowalski's design engineering guidance when building or 
 
 参考 [Emil Kowalski 的设计工程主技能](https://github.com/emilkowalski/skills/blob/8660acef2380863cd8a6f40febd208e4f396d0d2/skills/emil-design-eng/SKILL.md)，保留 [MIT 许可](LICENSE)。下面的路径相对于 Pome-UI 仓库根目录。
 
-- 调整组件外观时先检查 `packages/core/tokens.css` 和 `packages/core/controls.css`。共享样式改动需兼顾明暗主题、原生自定义元素的 Shadow DOM 和 Vue 组件。页面专用样式放在 `site/src`。
+- 调整组件外观时先检查 `packages/core/tokens.css` 和 `packages/core/controls.css`。共享样式改动需兼顾明暗主题、原生自定义元素的 Shadow DOM 和 Vue 组件。页面专用样式在独立的 Pome-UI-site 仓库维护。
 - 原生组件位于 `packages/elements/src`，Vue 组件位于 `packages/vue/src`。保持原生 JavaScript 入口无框架运行时依赖，涉及公共交互时检查 HTML、React 和 Vue 中的行为。
-- 调整动效时先查看 `packages/motion/src` 的现有能力。首页和文档站的共用动效在 `site/src/siteMotion.ts`。切换页面时清理动画和事件监听。开启减弱动态效果时，状态更新和键盘操作仍需可用。
-- 根据改动验证窄屏、桌面、键盘焦点和快速重复操作。原生脚本示例依赖构建产物，修改后按需运行 `corepack pnpm build:elements` 或 `corepack pnpm build:motion`。测试位于 `tests`，可用 `corepack pnpm test` 和 `corepack pnpm test:e2e` 验证。
+- 调整动效时先查看 `packages/motion/src` 的现有能力。首页和文档站的共用动效在 官网仓库的 `src/siteMotion.ts`。切换页面时清理动画和事件监听。开启减弱动态效果时，状态更新和键盘操作仍需可用。
+- 根据改动验证窄屏、桌面、键盘焦点和快速重复操作。原生脚本示例依赖构建产物，修改后按需运行 `corepack pnpm build:elements` 或 `corepack pnpm build:motion`。测试位于 `tests`，可用 `corepack pnpm test` 验证。浏览器测试在官网仓库运行。
 
 ## Core Philosophy
 

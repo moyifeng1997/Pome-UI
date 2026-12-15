@@ -74,18 +74,18 @@ const intro = animate('#hero', 'fadeIn', { duration: 450 })
 
 在页面组件卸载时调用 `intro.cancel()` 和 `field.dispose()`，释放动画、画布和监听器。
 
-## 本地构建与预览
+## 本地构建
 
-`packages/` 下的四个 npm 包独立构建，`site/` 是私有的文档站工作区。`corepack pnpm build:lib` 只生成各包的 `dist/`。`corepack pnpm build:site` 构建组件库并由官网准备下载文件、生成 `site/dist/`。更新官网无需发布 npm 包。
+本仓库维护 `packages/` 下的四个 npm 包。Nuxt 官网、交互示例和浏览器测试在独立的 `Pome-UI-site` 仓库中维护。官网从 npm 安装已发布版本，更新页面无需发布组件库。
 
 使用支持 Corepack 的 Node.js 22.12+ 或 24。在仓库根目录运行以下命令。
 
 ```sh
 corepack pnpm install --frozen-lockfile
-corepack pnpm dev
+corepack pnpm build:lib
 ```
 
-打开终端显示的网址，进入 `/#/guide` 查看安装指南，或在 `/#/components` 试用组件。开发命令会先构建四个包。将 `site/public/` 中所需的脚本或安装包复制到你的项目。
+构建产物在 `packages/*/dist`。如需本地安装包，可运行 `corepack pnpm --dir packages/vue pack`。预览官网时，在官网仓库运行 `corepack pnpm install --frozen-lockfile` 和 `corepack pnpm dev`，打开 `/guide` 或 `/components`。
 
 例如，将 Vue 安装包复制到目标项目的 `package.json` 旁，在该目录执行 `npm install ./pome-ui-vue-0.6.1.tgz`。请保留压缩包，方便重新安装依赖。
 
@@ -120,15 +120,15 @@ corepack pnpm dev
 在使用打包工具的项目中，安装 `@pome-ui/elements` 后，在客户端入口执行一次 `import '@pome-ui/elements'` 即可。原生组件使用现代浏览器的 Custom Elements、Shadow DOM、可构造样式表、ElementInternals、Dialog 和 Popover API。服务端只输出标签，浏览器加载脚本后注册组件。
 
 - 原生示例在 `/native.html`。单独运行时只需本地脚本，示例页的 example.css 为外围布局样式。
-- React 19 示例在 `/react.html`，源码见 `site/src/integrations/react.jsx`。用 `checked={on}` 传状态，`onchange={e => setOn(e.target.checked)}` 监听原生事件，数组直接传属性。
-- Vue 3 示例在 `/vue.html`，源码见 `site/src/integrations/VueDemo.vue`。通过 `vue({ template: { compilerOptions: { isCustomElement: tag => tag.startsWith('pome-') } } })` 配置 Vite，使用 `:checked="on" @change="on = $event.target.checked"`。
+- React 19 示例在 `/react.html`，源码见 `Pome-UI-site/src/integrations/react.jsx`。用 `checked={on}` 传状态，`onchange={e => setOn(e.target.checked)}` 监听原生事件，数组直接传属性。
+- Vue 3 示例在 `/vue.html`，源码见 `Pome-UI-site/src/integrations/VueDemo.vue`。通过 `vue({ template: { compilerOptions: { isCustomElement: tag => tag.startsWith('pome-') } } })` 配置 Vite，使用 `:checked="on" @change="on = $event.target.checked"`。
 - HTML 布尔属性通过存在与否控制。表格通过 `.columns` 和 `.rows` 设置数组，默认用 id 标识行，可用 row-key 修改。选择、排序、翻页分别派发 selection-change、sort-change、page-change，数据在 event.detail。列的 render(value, row) 可返回文本或 DOM 节点。
 - 输入控件支持 name、表单提交和重置。浮层使用 heading，原生对话框可调用 showModal() 和 close()。自定义样式通过继承的 CSS 变量设置，深色模式使用 `<html>` 上的 data-pome-theme="dark"。
 - 现有 Vue 组件包的单文件组件和 Reka UI 依赖保持独立。两个入口共享主题样式、布局计算、分页和排序逻辑，原生入口不导入 Vue 包。
 
 ## Liquid Glass 材质
 
-在 `/#/glass` 对比五档材质，切换背景、染色、圆角和指针高光，复制原生 HTML、React 19 或 Vue 示例。示例代码只包含容器的配置，背景由使用者提供。
+在 `/glass` 对比五档材质，切换背景、染色、圆角和指针高光，复制原生 HTML、React 19 或 Vue 示例。示例代码只包含容器的配置，背景由使用者提供。
 
 ```html
 <script src="./pome.js"></script>
@@ -151,7 +151,7 @@ corepack pnpm dev
 
 ## 设置中心与导航组件
 
-打开 `/#/settings` 体验八个组件。偏好保存在当前浏览器的 `pome-settings-v1`，仅影响此示例。按 ⌘ K 或 Ctrl K 打开命令面板，输入“墙纸”“图标大小”等关键词，按方向键选择，回车执行，Esc 关闭。右上角的“更多操作”可编辑资料或恢复默认设置。
+打开 `/settings` 体验八个组件。偏好保存在当前浏览器的 `pome-settings-v1`，仅影响此示例。按 ⌘ K 或 Ctrl K 打开命令面板，输入“墙纸”“图标大小”等关键词，按方向键选择，回车执行，Esc 关闭。右上角的“更多操作”可编辑资料或恢复默认设置。
 
 | 组件 | 原生 JS 与 React 19 | Vue 组件包 |
 |---|---|---|
@@ -180,13 +180,13 @@ corepack pnpm dev
 
 ## Pome Motion 动画库
 
-首页、移动导航、组件筛选和文档切换已接入 Pome Motion。共用的 Vue 指令在 `site/src/siteMotion.ts` 中，动画随视图卸载而清理，系统减弱动态效果开启时跳过播放。
+首页、移动导航、组件筛选和文档切换已接入 Pome Motion。共用的 Vue 指令在 `Pome-UI-site/src/siteMotion.ts` 中，动画随视图卸载而清理，系统减弱动态效果开启时跳过播放。
 
-打开 `/#/motion/components` 体验列表重排、侧滑操作、底部抽屉、通知堆叠、图片揭示和数字滚动。
+打开 `/motion/components` 体验列表重排、侧滑操作、底部抽屉、通知堆叠、图片揭示和数字滚动。
 
-打开 `/#/motion/interactive` 体验 6 个原生交互动效，支持复制示例 JavaScript 或完整 HTML。交互页直接使用浏览器脚本，修改相关源码后运行 `corepack pnpm build:motion` 和 `corepack pnpm --dir site downloads` 刷新预览。
+打开 `/motion/interactive` 体验 6 个原生交互动效，支持复制示例 JavaScript 或完整 HTML。交互页直接使用浏览器脚本，更新官网预览时，在官网仓库升级 `@pome-ui/motion`。
 
-打开 `/#/motion` 从入场、退场、强调和特效四组中选择 32 种预设，调整时长和逐项间隔，复制原生 JS、React 或 Vue 示例。动画库可单独加载。将 `site/public/pome-motion.js` 放到 HTML 文件旁后即可使用。
+打开 `/motion` 从入场、退场、强调和特效四组中选择 32 种预设，调整时长和逐项间隔，复制原生 JS、React 或 Vue 示例。动画库可单独加载。将 `packages/motion/dist/pome-motion.js` 放到 HTML 文件旁后即可使用。
 
 ```html
 <script src="./pome-motion.js"></script>
@@ -208,22 +208,16 @@ corepack pnpm dev
 - `packages/motion/src` 存放动画库与类型声明。运行 `corepack pnpm build:motion` 刷新脚本与模块包。
 - `packages/effects/src` 存放可选的液态雾气背景模块。运行 `corepack pnpm build:effects` 构建特效模块。
 - `packages/vue/src` 存放原有 Vue 组件与导出入口。
-- `site/src/examples` 存放可运行的单文件示例，同时用于文档代码展示。
-- `site/src/directory.ts` 维护组件目录，首页搜索复用这份数据。组件文档通过 `site/src/catalog.ts` 加载示例和源码，参数说明在 `site/src/api.ts`。
-- `tests` 存放 Vitest 和 Playwright 测试。
+- `tests` 存放组件库和动画库的单元测试。
 
 ## 构建与验证
 
 ```sh
 corepack pnpm test
 corepack pnpm build
-corepack pnpm exec playwright install chromium webkit
-corepack pnpm test:e2e
 ```
 
-浏览器测试默认使用 5197 端口，可用环境变量 `POME_PORT` 指定端口。
-
-`build` 执行类型检查、构建组件库、生成安装包并构建站点。各包产物在对应的 `packages/*/dist`，静态站点在 `site/dist`。开发服务通过源码热更新，修改组件后运行 `corepack pnpm build:lib` 和 `corepack pnpm --dir site downloads` 刷新下载包。
+`build` 执行类型检查并构建四个包。文档测试和浏览器测试在官网仓库运行。
 
 ## Vue 主题
 
@@ -235,12 +229,12 @@ corepack pnpm test:e2e
 
 | 页面 | 示例内容 | 替换数据 |
 | --- | --- | --- |
-| `/#/templates/admin` 管理后台 | 折叠侧栏、移动端抽屉、订单搜索、排序与分页 | 编辑 `orders`，统计卡片与客户列表根据订单生成 |
-| `/#/templates/discover` 旅行发现 | 响应式卡片、分类、路线详情、收藏与底部导航 | 编辑 `routes` 与内嵌 SVG，收藏记录保存在当前浏览器 |
+| `/templates/admin` 管理后台 | 折叠侧栏、移动端抽屉、订单搜索、排序与分页 | 编辑 `orders`，统计卡片与客户列表根据订单生成 |
+| `/templates/discover` 旅行发现 | 响应式卡片、分类、路线详情、收藏与底部导航 | 编辑 `routes` 与内嵌 SVG，收藏记录保存在当前浏览器 |
 
 模板使用本地示例数据。接入实际业务时，需要自行连接数据接口与身份认证服务。
 
-启动后打开 `/#/layout`，可以调节容器宽度、列数和间距，并复制当前配置。示例中的宽度只控制预览区域，不会固定复制后的页面宽度。
+启动后打开 `/layout`，可以调节容器宽度、列数和间距，并复制当前配置。示例中的宽度只控制预览区域，不会固定复制后的页面宽度。
 
 | 需求 | 组件 | 配置 |
 | --- | --- | --- |
@@ -278,7 +272,7 @@ PCol 使用 CSS 容器查询，直接放在 PRow 下。xs、sm、md、lg、xl �
 
 ## 数据表格
 
-打开 `/#/components/Table` 体验文件列表，也可以在组件库的「数据」分类中查看分页、搜索框、空状态、骨架屏和统计数值。
+打开 `/components/table` 体验文件列表，也可以在组件库的「数据」分类中查看分页、搜索框、空状态、骨架屏和统计数值。
 
 ```vue
 <script setup lang="ts">
@@ -315,4 +309,4 @@ const selected = ref<TableKey[]>([])
 
 Pome UI 采用 [MIT 许可证](./LICENSE)。你可以免费使用、修改、分发和商用，也可以将它集成到闭源产品中。复制或分发软件的全部或重要部分时，请保留版权声明和许可声明。
 
-第三方依赖和品牌标识保留各自的许可与权利。项目使用的 [Emil Kowalski 设计工程技能](.agents/skills/emil-design-eng/LICENSE) 保留其原始 MIT 声明。构建文档站时，Vite 将打包依赖的许可信息写入 `site/dist/THIRD-PARTY-LICENSES.md`。
+第三方依赖和品牌标识保留各自的许可与权利。项目使用的 [Emil Kowalski 设计工程技能](.agents/skills/emil-design-eng/LICENSE) 保留其原始 MIT 声明。

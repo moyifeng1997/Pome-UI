@@ -5,21 +5,16 @@
   "type": "module",
   "packageManager": "pnpm@10.28.2",
   "scripts": {
-    "dev": "corepack pnpm build:lib && corepack pnpm --dir site dev",
     "typecheck": "vue-tsc --noEmit",
     "build:lib": "corepack pnpm --filter \"./packages/*\" run build",
     "build:vue": "corepack pnpm --filter @pome-ui/vue build",
     "build:elements": "corepack pnpm --filter @pome-ui/elements build",
     "build:motion": "corepack pnpm --filter @pome-ui/motion build",
     "build:effects": "corepack pnpm --filter @pome-ui/effects build",
-    "build:site": "corepack pnpm build:lib && corepack pnpm --dir site build",
-    "build": "corepack pnpm typecheck && corepack pnpm build:site",
-    "preview": "corepack pnpm --dir site preview",
-    "test": "vitest run",
-    "test:e2e": "playwright test"
+    "build": "corepack pnpm typecheck && corepack pnpm build:lib",
+    "test": "vitest run"
   },
   "devDependencies": {
-    "@playwright/test": "1.58.2",
     "@types/node": "^24.0.0",
     "@vitejs/plugin-vue": "^6.0.3",
     "@vue/test-utils": "^2.4.6",

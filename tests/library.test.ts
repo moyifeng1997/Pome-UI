@@ -2,15 +2,6 @@ import { expect, test } from 'vitest'
 import { mount } from '@vue/test-utils'
 import { PButton, PCalendar, PSlider, PSegmented, PAvatar, PSwitch } from '@pome-ui/vue'
 import * as library from '@pome-ui/vue'
-import { catalog } from '../site/src/catalog'
-
-test('每个组件都有对应的示例与源码', () => {
-  expect(catalog.map(entry => 'P'+entry.name).sort()).toEqual(Object.keys(library).sort())
-  for (const entry of catalog) {
-    expect(entry.demo).toBeDefined()
-    expect(entry.source).toContain('<P'+entry.name)
-  }
-})
 
 test('组件 lang 支持动态切换英文与中文，保留用户自定义的标签', async () => {
   const calendar = mount(PCalendar, { props: { lang: 'en-US', modelValue: new Date(2024, 1, 29) } })
@@ -80,9 +71,7 @@ test('网格支持 CSS 长度、零间距和固定列数', async () => {
   expect(css.gridTemplateColumns).toBe('repeat(3, minmax(0, 1fr))')
 })
 
-test('布局示例和参数文档完整', async () => {
-  const { api } = await import('../site/src/api')
-  for (const item of catalog) expect(api[item.name]?.length).toBeGreaterThan(0)
+test('双栏布局渲染侧栏和正文', () => {
   const split = mount(library.PSplit, {slots:{sidebar:'导航', default:'文章'}})
   expect(split.get('.p-split-side').text()).toBe('导航')
   expect(split.get('.p-split-body').text()).toBe('文章')
@@ -125,13 +114,4 @@ test('分页省略远处页码，总数减少时修正页码', async () => {
 test('统计值保留精度并按地区分组', () => {
   const stat = mount(library.PStatistic, {props:{label:'合计', value:1234.5, precision:2, locale:'en-US'}})
   expect(stat.get('strong').text()).toBe('1,234.50')
-})
-
-test('原生示例与 Vue 组件目录一一对应', async () => {
-  const { markup } = await import('../site/src/native')
-  expect(Object.keys(markup).sort()).toEqual(catalog.map(c => c.name).sort())
-  for (const item of catalog) {
-    const tag = item.name.replace(/([a-z])([A-Z])/g, '$1-$2').toLowerCase()
-    expect(markup[item.name]).toContain('<pome-' + tag)
-  }
 })

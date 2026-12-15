@@ -74,18 +74,18 @@ const intro = animate('#hero', 'fadeIn', { duration: 450 })
 
 Call `intro.cancel()` and `field.dispose()` when the view unmounts to release animations, canvases and event listeners.
 
-## Local builds and previews
+## Local builds
 
-The four npm packages build independently under `packages/`. The docs site is a private workspace in `site/`. Run `corepack pnpm build:lib` to build only the library outputs. Run `corepack pnpm build:site` to build the libraries, prepare downloads and generate `site/dist/`. Site updates require no npm release.
+This repository builds the four npm packages under `packages/`. The Nuxt site, demos and browser tests live in the separate `Pome-UI-site` repository. It installs released packages from npm. Website updates do not require a library release.
 
 Use Node.js 22.12+ or 24 with Corepack. Run these commands from the repository root.
 
 ```sh
 corepack pnpm install --frozen-lockfile
-corepack pnpm dev
+corepack pnpm build:lib
 ```
 
-Open the URL printed in the terminal. Visit `/#/guide` for installation instructions or `/#/components` to try the components. The development command builds all four packages first. Copy the script or archive you need from `site/public/` to your project.
+The build outputs are in `packages/*/dist`. To create a local installation archive, run `corepack pnpm --dir packages/vue pack`. To preview the docs, run `corepack pnpm install --frozen-lockfile` and `corepack pnpm dev` in the site repository, then open `/en/guide` or `/en/components`.
 
 For example, copy the Vue archive next to your app’s `package.json` and run `npm install ./pome-ui-vue-0.6.1.tgz` in that directory. Keep the archive for future installs.
 
@@ -122,8 +122,8 @@ In a bundled app, install `@pome-ui/elements` and add `import '@pome-ui/elements
 | Demo | Integration |
 | --- | --- |
 | `/native.html` | Load the standalone script. The demo uses `example.css` for the surrounding layout. |
-| `/react.html` | Pass `checked={on}` and listen with `onchange={e => setOn(e.target.checked)}`. Pass arrays as properties. See [React 19 source](site/src/integrations/react.jsx). |
-| `/vue.html` | Configure the Vue compiler with `isCustomElement: tag => tag.startsWith('pome-')`. Bind `:checked="on" @change="on = $event.target.checked"`. See [Vue 3 source](site/src/integrations/VueDemo.vue). |
+| `/react.html` | Pass `checked={on}` and listen with `onchange={e => setOn(e.target.checked)}`. Pass arrays as properties. See `Pome-UI-site/src/integrations/react.jsx`. |
+| `/vue.html` | Configure the Vue compiler with `isCustomElement: tag => tag.startsWith('pome-')`. Bind `:checked="on" @change="on = $event.target.checked"`. See `Pome-UI-site/src/integrations/VueDemo.vue`. |
 
 - HTML boolean attributes are true when present. Omit the attribute to turn it off. Use `name` to include form controls in submission and call `form.reset()` to restore defaults.
 - Set table data through the `columns` and `rows` properties. The row key defaults to `id`. Override it with `row-key`. Read `event.detail` for `selection-change`, `sort-change` and `page-change`. A column's `render(value, row)` can return text or a DOM node.
@@ -132,7 +132,7 @@ In a bundled app, install `@pome-ui/elements` and add `import '@pome-ui/elements
 
 ## Liquid Glass
 
-Open `/#/glass` to compare materials, backgrounds, tints, corners and pointer highlights. Copy a snippet for HTML, React 19 or Vue and supply your own background.
+Open `/en/glass` to compare materials, backgrounds, tints, corners and pointer highlights. Copy a snippet for HTML, React 19 or Vue and supply your own background.
 
 ```html
 <script src="./pome.js"></script>
@@ -155,7 +155,7 @@ The effect combines backdrop blur, gradient edges and a local highlight. The opt
 
 ## Settings and navigation
 
-Try eight components at `/#/settings`. The demo stores its own preferences under `pome-settings-v1` in the browser. Press ⌘ K or Ctrl K, search for “wallpaper” or “icon size”, use the arrow keys to select a command and press Enter to run it. Esc closes the palette. The actions menu lets you edit the profile or restore defaults.
+Try eight components at `/en/settings`. The demo stores its own preferences under `pome-settings-v1` in the browser. Press ⌘ K or Ctrl K, search for “wallpaper” or “icon size”, use the arrow keys to select a command and press Enter to run it. Esc closes the palette. The actions menu lets you edit the profile or restore defaults.
 
 | Component | Custom elements and React 19 | Vue package |
 | --- | --- | --- |
@@ -184,13 +184,13 @@ The eight Vue wrappers use the same custom elements. The Vue package registers t
 
 ## Pome Motion
 
-The home page, mobile navigation, filters and documentation transitions use Pome Motion. The [Vue directives](site/src/siteMotion.ts) clean up animations when views unmount and respect reduced motion.
+The home page, mobile navigation, filters and documentation transitions use Pome Motion. The Vue directives in `Pome-UI-site/src/siteMotion.ts` clean up animations when views unmount and respect reduced motion.
 
-- Open `/#/motion` to try the 32 entrance, exit, emphasis and special effects. Adjust duration and stagger, then copy examples for JavaScript, React or Vue.
-- Open `/#/motion/interactive` for six interactive demos with complete HTML and JavaScript. After editing the browser library, run `corepack pnpm build:motion` and `corepack pnpm --dir site downloads`.
-- Open `/#/motion/components` for list reordering, swipe actions, bottom sheets, notification stacks, image reveals and counters.
+- Open `/en/motion` to try the 32 entrance, exit, emphasis and special effects. Adjust duration and stagger, then copy examples for JavaScript, React or Vue.
+- Open `/en/motion/interactive` for six interactive demos with complete HTML and JavaScript. Update `@pome-ui/motion` in the website repository to refresh the preview.
+- Open `/en/motion/components` for list reordering, swipe actions, bottom sheets, notification stacks, image reveals and counters.
 
-To use the standalone library, place `site/public/pome-motion.js` beside your HTML file.
+To use the standalone library, place `packages/motion/dist/pome-motion.js` beside your HTML file.
 
 ```html
 <script src="./pome-motion.js"></script>
@@ -214,9 +214,7 @@ The repository pins pnpm 10.28.2. The home page includes a music player, Control
 | `packages/motion/src` | Motion code and declarations. Run `corepack pnpm build:motion` to refresh both formats. |
 | `packages/effects/src` | Optional mist background. Run `corepack pnpm build:effects` to build the effects module. |
 | `packages/vue/src` | Vue components and exports |
-| `site/src/examples` | Live examples and the source displayed in the docs |
-| `site/src/directory.ts`, `catalog.ts`, `api.ts` | Searchable directory, example loader and API descriptions |
-| `tests` | Vitest and Playwright suites |
+| `tests` | Unit tests for the component and animation libraries |
 
 ## Build and verify
 
@@ -225,11 +223,9 @@ Run the following commands at the repository root.
 ```sh
 corepack pnpm test
 corepack pnpm build
-corepack pnpm exec playwright install chromium webkit
-corepack pnpm test:e2e
 ```
 
-Browser tests use port 5197 by default. Set `POME_PORT` to choose another port. The build checks types, builds and packages each library, then generates the static site in `site/dist`. Library files live in `packages/*/dist`. The development server hot-reloads source changes. Run `corepack pnpm build:lib` and `corepack pnpm --dir site downloads` to refresh downloads.
+The build checks types and builds all four libraries. Run browser and documentation tests in the website repository.
 
 ## Vue themes
 
@@ -241,12 +237,12 @@ Choose **Templates** to preview or download two standalone pages. Open a downloa
 
 | Page | Layout and interactions | Customization |
 | --- | --- | --- |
-| `/#/templates/admin` Admin dashboard | Collapsible sidebar, mobile drawer, order search, sorting and pagination | Edit `orders` to populate the metrics and customer list |
-| `/#/templates/discover` Travel discovery | Responsive cards, filters, trip details, favorites and bottom navigation | Edit `routes` and the inline SVGs. Favorites are stored in the browser. |
+| `/en/templates/admin` Admin dashboard | Collapsible sidebar, mobile drawer, order search, sorting and pagination | Edit `orders` to populate the metrics and customer list |
+| `/en/templates/discover` Travel discovery | Responsive cards, filters, trip details, favorites and bottom navigation | Edit `routes` and the inline SVGs. Favorites are stored in the browser. |
 
 The templates use local sample data. Connect your own API and authentication service for production use.
 
-Open `/#/layout` to adjust container width, column count and gaps. The preview width applies only to the demo. The copied code adapts to your container.
+Open `/en/layout` to adjust container width, column count and gaps. The preview width applies only to the demo. The copied code adapts to your container.
 
 | Use case | Component | Configuration |
 | --- | --- | --- |
@@ -284,7 +280,7 @@ Place each `PCol` directly inside a `PRow`. CSS container queries apply `xs`, `s
 
 ## Data tables
 
-Try the file list at `/#/components/Table`. The Data category also includes pagination, search, empty states, skeletons and statistics.
+Try the file list at `/en/components/table`. The Data category also includes pagination, search, empty states, skeletons and statistics.
 
 ```vue
 <script setup lang="ts">
@@ -321,4 +317,4 @@ const selected = ref<TableKey[]>([])
 
 Pome UI uses the [MIT License](./LICENSE). You can use, modify, distribute and sell the software, including as part of a closed-source product. Keep the copyright and permission notices in all copies or substantial portions of the software.
 
-Third-party dependencies and brand marks retain their respective licenses and rights. [Emil Kowalski’s design engineering skill](.agents/skills/emil-design-eng/LICENSE) retains its original MIT notice. The docs build writes bundled dependency licenses to `site/dist/THIRD-PARTY-LICENSES.md`.
+Third-party dependencies and brand marks retain their respective licenses and rights. [Emil Kowalski’s design engineering skill](.agents/skills/emil-design-eng/LICENSE) retains its original MIT notice.
