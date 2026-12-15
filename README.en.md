@@ -8,16 +8,75 @@ Pome UI is an Apple-inspired Web component library. Use 39 custom elements in HT
 
 Choose the package you need. Use `@pome-ui/elements` with React 19. For `v-model` and slots in Vue 3.5+, install `@pome-ui/vue` on its own. Motion and Effects also work independently.
 
-The npm commands below apply to published versions. Before the first release, build and install a local archive as described below.
+Run the command you need in the directory containing your app’s `package.json`. Select a package name to view releases, dependencies and download counts on npm.
 
-| Use case | Guide | Install from npm |
-| --- | --- | --- |
-| Custom elements in HTML, React 19 or Vue 3 | [@pome-ui/elements](packages/elements/README.en.md) | `npm install @pome-ui/elements` |
-| Vue 3.5+ components, slots and two-way binding | [@pome-ui/vue](packages/vue/README.en.md) | `npm install @pome-ui/vue` |
-| Standalone animations, gestures and parallax | [@pome-ui/motion](packages/motion/README.en.md) | `npm install @pome-ui/motion` |
-| Three.js liquid mist with Canvas fallback | [@pome-ui/effects](packages/effects/README.en.md) | `npm install @pome-ui/effects` |
+| Use case | npm package | Install | Docs |
+| --- | --- | --- | --- |
+| Custom elements in HTML, React 19 or Vue 3 | [@pome-ui/elements](https://www.npmjs.com/package/@pome-ui/elements) | `npm install @pome-ui/elements` | [Guide](packages/elements/README.en.md) |
+| Vue 3.5+ components, slots and two-way binding | [@pome-ui/vue](https://www.npmjs.com/package/@pome-ui/vue) | `npm install @pome-ui/vue` | [Guide](packages/vue/README.en.md) |
+| Standalone animations, gestures and parallax | [@pome-ui/motion](https://www.npmjs.com/package/@pome-ui/motion) | `npm install @pome-ui/motion` | [Guide](packages/motion/README.en.md) |
+| Three.js liquid mist with Canvas fallback | [@pome-ui/effects](https://www.npmjs.com/package/@pome-ui/effects) | `npm install @pome-ui/effects` | [Guide](packages/effects/README.en.md) |
+
+## Quick start
+
+### Vanilla JS and React 19
+
+Import `@pome-ui/elements` in the client entry point to register the elements and load their styles. Try a switch in your vanilla JS app’s `main.js`.
+
+```js
+import '@pome-ui/elements'
+
+const toggle = document.createElement('pome-switch')
+toggle.setAttribute('label', 'Notifications')
+toggle.addEventListener('change', () => console.log(toggle.checked))
+document.body.append(toggle)
+```
+
+In a React 19 app, use the custom element in `App.jsx`.
+
+```jsx
+import '@pome-ui/elements'
+
+export default function App() {
+  return <pome-switch label="Notifications" onchange={e => console.log(e.target.checked)} />
+}
+```
+
+### Vue 3.5+
+
+Add this example to `App.vue`. Import the stylesheet once per app.
+
+```vue
+<script setup>
+import { ref } from 'vue'
+import { PSwitch } from '@pome-ui/vue'
+import '@pome-ui/vue/style.css'
+
+const enabled = ref(true)
+</script>
+
+<template>
+  <PSwitch v-model="enabled" label="Notifications" />
+</template>
+```
+
+### Motion and background effects
+
+This example uses both `@pome-ui/motion` and `@pome-ui/effects`. Add `<div id="hero" style="height: 60vh"></div>` to your page, then run the animation in the client entry point.
+
+```js
+import { animate } from '@pome-ui/motion'
+import { Aurora } from '@pome-ui/effects'
+
+const field = Aurora.mount('#hero', { dark: true })
+const intro = animate('#hero', 'fadeIn', { duration: 450 })
+```
+
+Call `intro.cancel()` and `field.dispose()` when the view unmounts to release animations, canvases and event listeners.
 
 ## Local builds and previews
+
+The four npm packages build independently under `packages/`. The docs site is a private workspace in `site/`. Run `corepack pnpm build:lib` to build only the library outputs. Run `corepack pnpm build:site` to build the libraries, prepare downloads and generate `site/dist/`. Site updates require no npm release.
 
 Use Node.js 22.12+ or 24 with Corepack. Run these commands from the repository root.
 
@@ -26,7 +85,7 @@ corepack pnpm install --frozen-lockfile
 corepack pnpm dev
 ```
 
-Open the URL printed in the terminal. Visit `/#/guide` for installation instructions or `/#/components` to try the components. The development command builds all four packages first. To build just the libraries, run `corepack pnpm build:lib`. Copy the script or archive you need from `site/public/` to your project.
+Open the URL printed in the terminal. Visit `/#/guide` for installation instructions or `/#/components` to try the components. The development command builds all four packages first. Copy the script or archive you need from `site/public/` to your project.
 
 For example, copy the Vue archive next to your app’s `package.json` and run `npm install ./pome-ui-vue-0.6.0.tgz` in that directory. Keep the archive for future installs.
 
@@ -128,7 +187,7 @@ The eight Vue wrappers use the same custom elements. The Vue package registers t
 The home page, mobile navigation, filters and documentation transitions use Pome Motion. The [Vue directives](site/src/siteMotion.ts) clean up animations when views unmount and respect reduced motion.
 
 - Open `/#/motion` to try the 32 entrance, exit, emphasis and special effects. Adjust duration and stagger, then copy examples for JavaScript, React or Vue.
-- Open `/#/motion/interactive` for six interactive demos with complete HTML and JavaScript. Run `corepack pnpm build:motion` after editing the browser library.
+- Open `/#/motion/interactive` for six interactive demos with complete HTML and JavaScript. After editing the browser library, run `corepack pnpm build:motion` and `corepack pnpm --dir site downloads`.
 - Open `/#/motion/components` for list reordering, swipe actions, bottom sheets, notification stacks, image reveals and counters.
 
 To use the standalone library, place `site/public/pome-motion.js` beside your HTML file.
@@ -151,9 +210,9 @@ The repository pins pnpm 10.28.2. The home page includes a music player, Control
 | Path | Contents |
 | --- | --- |
 | `packages/core` | Shared JavaScript and theme styles |
-| `packages/elements/src` | Custom elements and declarations. Run `corepack pnpm build:elements` to refresh the script and archive. |
+| `packages/elements/src` | Custom elements and declarations. Run `corepack pnpm build:elements` to build the browser script. |
 | `packages/motion/src` | Motion code and declarations. Run `corepack pnpm build:motion` to refresh both formats. |
-| `packages/effects/src` | Optional mist background. Run `corepack pnpm build:effects` to refresh the package. |
+| `packages/effects/src` | Optional mist background. Run `corepack pnpm build:effects` to build the effects module. |
 | `packages/vue/src` | Vue components and exports |
 | `site/src/examples` | Live examples and the source displayed in the docs |
 | `site/src/directory.ts`, `catalog.ts`, `api.ts` | Searchable directory, example loader and API descriptions |
@@ -170,26 +229,9 @@ corepack pnpm exec playwright install chromium webkit
 corepack pnpm test:e2e
 ```
 
-Browser tests use port 5197 by default. Set `POME_PORT` to choose another port. The build checks types, builds and packages each library, then generates the static site in `site/dist`. Library files live in `packages/*/dist`. The development server hot-reloads source changes. Run `corepack pnpm build:lib` to refresh downloadable archives.
+Browser tests use port 5197 by default. Set `POME_PORT` to choose another port. The build checks types, builds and packages each library, then generates the static site in `site/dist`. Library files live in `packages/*/dist`. The development server hot-reloads source changes. Run `corepack pnpm build:lib` and `corepack pnpm --dir site downloads` to refresh downloads.
 
-## Use the Vue package in another project
-
-In your Vue 3.5+ project, follow the installation instructions above to add `@pome-ui/vue`.
-
-Add `import '@pome-ui/vue/style.css'` once in your entry file. Import individual components where you use them.
-
-```vue
-<script setup lang="ts">
-import { ref } from 'vue'
-import { PSwitch } from '@pome-ui/vue'
-
-const enabled = ref(true)
-</script>
-
-<template>
-  <PSwitch v-model="enabled" label="Receive notifications" />
-</template>
-```
+## Vue themes
 
 Set `data-pome-theme="dark"` on `<html>` for dark mode. Customize `--p-accent`, `--p-surface` and `--p-text` to match your design.
 

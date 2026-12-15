@@ -1,6 +1,6 @@
 # Pome Motion
 
-[简体中文](https://github.com/moyifeng1997/Pome-UI/blob/main/packages/motion/README.md) · **English** · [GitHub](https://github.com/moyifeng1997/Pome-UI) · [MIT License](https://github.com/moyifeng1997/Pome-UI/blob/main/packages/motion/LICENSE)
+[简体中文](https://github.com/moyifeng1997/Pome-UI/blob/main/packages/motion/README.md) · **English** · [npm](https://www.npmjs.com/package/@pome-ui/motion) · [GitHub](https://github.com/moyifeng1997/Pome-UI) · [MIT License](https://github.com/moyifeng1997/Pome-UI/blob/main/packages/motion/LICENSE)
 
 Pome Motion is a standalone JavaScript animation library built on the Web Animations API. It has no runtime dependencies. Animate HTML elements, Pome custom elements or DOM refs in React and Vue.
 
@@ -11,8 +11,6 @@ Install the ES module in your project root. The package includes TypeScript decl
 ```sh
 npm install @pome-ui/motion
 ```
-
-For an unreleased version, install the workspace dependencies in the [Pome UI repository](https://github.com/moyifeng1997/Pome-UI) and run `corepack pnpm build:motion` at the repository root. Copy `site/public/pome-ui-motion-0.4.0.tgz` to your app’s root, run `npm install ./pome-ui-motion-0.4.0.tgz` and keep the archive for future installs.
 
 Call `animate` and `inView` after mounting the target elements.
 
@@ -131,6 +129,10 @@ During a group exit, elements that finish early stay transparent until the group
 - The controller exposes `pause()`, `play()`, `finish()` and `cancel()`. Its `finished` promise resolves when every animation finishes or is canceled. The first frame fills the delay. Original styles return after playback. Calling `animate` again replaces the previous Pome Motion animation on that element.
 - `inView(target, effect, options?)` plays once on viewport entry by default. Set `once: false` to replay. Call the returned function to stop observing and cancel active animations. Content stays visible when the browser lacks IntersectionObserver.
 - The library skips animation for reduced motion, zero duration or missing `Element.animate` support. Enabling reduced motion during playback cancels active animations. Cancel on cleanup in React or in `onUnmounted` in Vue.
+
+## Install a local build
+
+To test a local change, install the workspace dependencies in the [Pome UI repository](https://github.com/moyifeng1997/Pome-UI) and run `corepack pnpm build:motion` followed by `corepack pnpm --filter @pome-ui/motion pack` at the repository root. Copy `packages/motion/pome-ui-motion-0.4.0.tgz` to your app’s root, run `npm install ./pome-ui-motion-0.4.0.tgz` and keep the archive for future installs.
 
 ## License
 

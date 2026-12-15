@@ -1,6 +1,6 @@
 # Pome UI for Vue
 
-[简体中文](https://github.com/moyifeng1997/Pome-UI/blob/main/packages/vue/README.md) · **English** · [GitHub](https://github.com/moyifeng1997/Pome-UI) · [MIT License](https://github.com/moyifeng1997/Pome-UI/blob/main/packages/vue/LICENSE)
+[简体中文](https://github.com/moyifeng1997/Pome-UI/blob/main/packages/vue/README.md) · **English** · [npm](https://www.npmjs.com/package/@pome-ui/vue) · [GitHub](https://github.com/moyifeng1997/Pome-UI) · [MIT License](https://github.com/moyifeng1997/Pome-UI/blob/main/packages/vue/LICENSE)
 
 Use 39 components for Vue 3.5+ with TypeScript, two-way binding and slots. Import the form controls, responsive layouts, tables, navigation and overlays you need.
 
@@ -11,8 +11,6 @@ Run the following command in an existing Vue 3.5+ project.
 ```sh
 npm install @pome-ui/vue
 ```
-
-For an unreleased version, install the workspace dependencies in the [Pome UI repository](https://github.com/moyifeng1997/Pome-UI) and run `corepack pnpm build:vue` at the repository root. Copy `site/public/pome-ui-vue-0.6.0.tgz` to your app’s root, run `npm install ./pome-ui-vue-0.6.0.tgz` and keep the archive for future installs.
 
 Load the stylesheet once in `main.ts`. The package brings in Reka UI and registers the custom elements it uses. The Vue components work without a separate `@pome-ui/elements` installation.
 
@@ -109,6 +107,10 @@ Set `<html lang="en">` before mounting to enable English. Chinese is the default
 Set `data-pome-theme="dark"` on `<html>` for dark mode. Customize `--p-accent`, `--p-surface` and `--p-text` for accent, surface and text colors.
 
 Visit `/#/components` on the local docs site for props, slots and examples. Try `/#/layout` and `/#/glass` to tune layouts and glass materials and copy the generated Vue code.
+
+## Install a local build
+
+To test a local change, install the workspace dependencies in the [Pome UI repository](https://github.com/moyifeng1997/Pome-UI) and run `corepack pnpm build:vue` followed by `corepack pnpm --filter @pome-ui/vue pack` at the repository root. Copy `packages/vue/pome-ui-vue-0.6.0.tgz` to your app’s root, run `npm install ./pome-ui-vue-0.6.0.tgz` and keep the archive for future installs.
 
 ## License
 

@@ -26,6 +26,23 @@ test('悬浮导航在滚动后保留边距，双语和窄屏菜单不溢出', as
   await expect(page.locator('.topbar nav')).toBeHidden()
 })
 
+test('首页可切换并复制四个独立 npm 包的安装命令', async ({page,context,browserName}) => {
+  if (browserName === 'chromium') await context.grantPermissions(['clipboard-read','clipboard-write'])
+  await page.goto('/')
+  const install = page.locator('.intro .npm-install')
+  await expect(install.locator('.command')).toHaveText('npm install @pome-ui/elements')
+  for (const name of ['vue','motion','effects','elements']) {
+    await install.getByLabel('选择 npm 包').selectOption(name)
+    const command = 'npm install @pome-ui/' + name
+    await expect(install.locator('.command')).toHaveText(command)
+    if (browserName === 'chromium') {
+      await install.getByRole('button').click()
+      await expect(install.getByRole('status')).toHaveText('已复制')
+      expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(command)
+    }
+  }
+})
+
 test('首页框架入口与交互示例', async ({page}) => {
   await page.goto('/')
   const demos = page.getByRole('group',{name:'运行示例'})
@@ -206,6 +223,8 @@ test('窄屏英文首页的玻璃材质、示例、下载和常见问题', async
   ]) {
     await demo.getByText(framework,{exact:true}).click()
     await expect(demo.locator('code')).toContainText(source)
+    if (framework === 'HTML') await expect(demo.locator('.npm-install')).toHaveCount(0)
+    else await expect(demo.locator('.command')).toHaveText('npm install ' + source)
     await expect(demo.locator('[download]')).toHaveAttribute('href',new RegExp(download))
     expect(await demo.locator('pre').evaluate(el => el.scrollWidth <= el.clientWidth + 1)).toBe(true)
   }

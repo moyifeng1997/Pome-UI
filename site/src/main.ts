@@ -12,7 +12,7 @@ const originalDescription = meta?.content || ''
 function applyLanguage() {
   setLanguage(english.value)
   if (meta) meta.content = english.value
-    ? 'Explore Pome UI, an Apple-inspired component library for vanilla JavaScript, React and Vue. Try live demos, copy examples and download packages.'
+    ? 'Explore Pome UI, an Apple-inspired component library for vanilla JavaScript, React and Vue. Try live demos, copy examples and install components, animations and background effects with npm.'
     : originalDescription
 }
 function switchLanguage() {

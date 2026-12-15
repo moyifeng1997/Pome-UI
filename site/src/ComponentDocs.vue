@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import NpmInstall from './NpmInstall.vue'
 import { t } from './language'
 import { computed, onMounted, ref, watch } from 'vue'
 import { ArrowLeft, ArrowRight, CodeXml, Search } from 'lucide-vue-next'
@@ -83,6 +84,10 @@ watch(current, item => {
       <a v-if="groups[navGroup].includes(current.name) || ['Command','Dropdown','Drawer','Toast'].includes(current.name)" class="link lab-link" href="#/settings">{{ t('体验设置中心') }} <ArrowRight :size="16"/></a>
       <h2>{{ t('使用示例') }}</h2>
       <PSegmented v-model="exampleMode" :label="t('示例代码')" :options="[t('Vue 组件包'), t('原生 JS')]"/>
+      <div class="package-install">
+        <NpmInstall :id="exampleMode === t('原生 JS') ? 'elements' : 'vue'"/>
+        <span v-if="exampleMode !== t('原生 JS')">import '@pome-ui/vue/style.css'</span>
+      </div>
       <Snippet :key="exampleMode" :code="exampleMode === t('原生 JS') ? htmlExample(current.name) : current.source"/>
       <p v-if="exampleMode === t('原生 JS')">{{ t('通过使用指南下载 pome.js，或在 React 和 Vue 中导入原生组件包。') }}<a class="link" href="./native.html">{{ t('查看原生示例') }}</a></p>
       <h2 v-if="exampleMode === t('Vue 组件包')">{{ t('参数与插槽') }}</h2>
@@ -100,3 +105,8 @@ watch(current, item => {
     </section>
   </div>
 </template>
+
+<style scoped>
+.package-install {display:flex;align-items:center;flex-wrap:wrap;gap:12px 18px;margin-top:16px}
+.package-install span {font:13px/1.6 ui-monospace,monospace;color:var(--p-muted);overflow-wrap:anywhere}
+</style>

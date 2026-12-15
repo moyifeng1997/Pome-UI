@@ -16,6 +16,6 @@
     ".": { "types": "./dist/index.d.ts", "default": "./dist/pome.js" }
   },
   "scripts": {
-    "build": "vite build && cp src/index.d.ts dist/ && cp dist/pome.js ../../site/public/pome.js"
+    "build": "vite build && cp src/index.d.ts dist/"
   }
 }

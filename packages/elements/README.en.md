@@ -1,6 +1,6 @@
 # Pome Elements
 
-[简体中文](https://github.com/moyifeng1997/Pome-UI/blob/main/packages/elements/README.md) · **English** · [GitHub](https://github.com/moyifeng1997/Pome-UI) · [MIT License](https://github.com/moyifeng1997/Pome-UI/blob/main/packages/elements/LICENSE)
+[简体中文](https://github.com/moyifeng1997/Pome-UI/blob/main/packages/elements/README.md) · **English** · [npm](https://www.npmjs.com/package/@pome-ui/elements) · [GitHub](https://github.com/moyifeng1997/Pome-UI) · [MIT License](https://github.com/moyifeng1997/Pome-UI/blob/main/packages/elements/LICENSE)
 
 Build forms, responsive layouts, navigation and tables with 39 JavaScript custom elements. The components encapsulate their styles in Shadow DOM and work in HTML, React 19 and Vue 3.
 
@@ -11,8 +11,6 @@ Install the package in your bundled app. The components include their styles.
 ```sh
 npm install @pome-ui/elements
 ```
-
-For an unreleased version, install the workspace dependencies in the [Pome UI repository](https://github.com/moyifeng1997/Pome-UI) and run `corepack pnpm build:elements` at the repository root. Copy `site/public/pome-ui-elements-0.4.0.tgz` to your app’s root, run `npm install ./pome-ui-elements-0.4.0.tgz` and keep the archive for future installs.
 
 Import the module once in the client entry point, such as `main.js`. For server rendering, output the tags on the server and register them in the browser. Choose either the browser script or the module.
 
@@ -120,6 +118,10 @@ Set `<html lang="en">` before mounting to enable English. Chinese is the default
 Set `data-pome-theme="dark"` on `<html>` for dark mode. Customize `--p-accent`, `--p-surface` and `--p-text` for accent, surface and text colors.
 
 Use a modern browser with Custom Elements, Shadow DOM, constructable stylesheets and ElementInternals. Overlays also use the Dialog and Popover APIs. Try the working examples at `/native.html`, `/react.html` and `/vue.html` on the local docs site.
+
+## Install a local build
+
+To test a local change, install the workspace dependencies in the [Pome UI repository](https://github.com/moyifeng1997/Pome-UI) and run `corepack pnpm build:elements` followed by `corepack pnpm --filter @pome-ui/elements pack` at the repository root. Copy `packages/elements/pome-ui-elements-0.4.0.tgz` to your app’s root, run `npm install ./pome-ui-elements-0.4.0.tgz` and keep the archive for future installs.
 
 ## License
 

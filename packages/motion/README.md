@@ -1,6 +1,6 @@
 # Pome Motion
 
-**简体中文** · [English](https://github.com/moyifeng1997/Pome-UI/blob/main/packages/motion/README.en.md) · [GitHub](https://github.com/moyifeng1997/Pome-UI) · [MIT 许可证](https://github.com/moyifeng1997/Pome-UI/blob/main/packages/motion/LICENSE)
+**简体中文** · [English](https://github.com/moyifeng1997/Pome-UI/blob/main/packages/motion/README.en.md) · [npm](https://www.npmjs.com/package/@pome-ui/motion) · [GitHub](https://github.com/moyifeng1997/Pome-UI) · [MIT 许可证](https://github.com/moyifeng1997/Pome-UI/blob/main/packages/motion/LICENSE)
 
 独立的原生 JavaScript 动画库，基于 Web Animations API，无运行时依赖。可用于 HTML 元素、Pome 自定义元素，以及 React 和 Vue 组件中的 DOM 引用。
 
@@ -11,8 +11,6 @@
 ```sh
 npm install @pome-ui/motion
 ```
-
-如果目标版本尚未发布，在 [Pome UI 仓库](https://github.com/moyifeng1997/Pome-UI) 根目录安装依赖并运行 `corepack pnpm build:motion`。将 `site/public/pome-ui-motion-0.4.0.tgz` 复制到目标项目根目录，执行 `npm install ./pome-ui-motion-0.4.0.tgz` 并保留压缩包。
 
 在目标元素挂载后调用 `animate` 或 `inView`。
 
@@ -125,6 +123,10 @@ onUnmounted(() => stop?.())
 - 返回的控制器可暂停 `pause()`、继续 `play()`、提前结束 `finish()` 或取消 `cancel()`。全部结束或取消后 `finished` 会兑现。动画期间使用首帧填充延迟，结束后回到元素原有样式。重播时再次调用 `animate`，同一元素上前一次 Pome Motion 动画会被替换。
 - `inView(target, effect, options?)` 在元素进入视口时播放，默认仅一次。用 `once: false` 重复触发。返回的函数停止观察并取消仍在播放的动画。浏览器缺少 IntersectionObserver 时保持内容可见。
 - 系统开启减弱动态效果、浏览器缺少 Element.animate 或时长为 0 时跳过动画。播放中开启减弱动态效果也会取消动画。React 推荐在 effect 清理函数中取消，Vue 推荐在 onUnmounted 取消。
+
+## 从源码安装
+
+如需测试本地修改，在 [Pome UI 仓库](https://github.com/moyifeng1997/Pome-UI) 根目录安装依赖并运行 `corepack pnpm build:motion`，再运行 `corepack pnpm --filter @pome-ui/motion pack`。将 `packages/motion/pome-ui-motion-0.4.0.tgz` 复制到目标项目根目录，执行 `npm install ./pome-ui-motion-0.4.0.tgz` 并保留压缩包。
 
 ## 开源许可
 

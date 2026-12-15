@@ -1,10 +1,12 @@
 <script setup lang="ts">
 import { t } from './language'
 import { ref } from 'vue'
+import config from './integrations/vite.config.js?raw'
 import { ArrowUpRight, Download } from 'lucide-vue-next'
 import { PSegmented } from '@pome-ui/vue'
 import Snippet from './Snippet.vue'
-import { directory, elementsPackage } from './directory'
+import { directory } from './directory'
+import NpmInstall from './NpmInstall.vue'
 
 const mode = ref(t('原生 JS'))
 const demos = [t('原生 JS'), 'React 19', 'Vue 3']
@@ -29,6 +31,7 @@ export default function App() {
   `<script setup>
 import '@pome-ui/elements'
 import { ref } from 'vue'
+import config from './integrations/vite.config.js?raw'
 const on = ref(true)
 <\/script>
 
@@ -36,17 +39,6 @@ const on = ref(true)
   <pome-switch label="通知" :checked="on" @change="on = $event.target.checked" />
 </template>`,
 ]
-const config = `// vite.config.js
-import { defineConfig } from 'vite'
-import vue from '@vitejs/plugin-vue'
-
-export default defineConfig({
-  plugins: [vue({
-    template: {
-      compilerOptions: { isCustomElement: tag => tag.startsWith('pome-') }
-    }
-  })]
-})`
 </script>
 
 <template>
@@ -60,9 +52,8 @@ export default defineConfig({
     <a class="download" href="./pome.js" download><Download :size="17"/>{{ t('下载 pome.js') }}</a>
   </template>
   <template v-else>
-    <p>{{ t('将安装包放到项目根目录，安装后在客户端入口导入一次。也可以直接在页面头部加载 pome.js 并省略包导入。') }}</p>
-    <a class="download" :href="'./' + elementsPackage" download><Download :size="17"/>{{ t('下载原生组件包') }}</a>
-    <Snippet :code="'npm install ./' + elementsPackage"/>
+    <p>{{ t('使用 Elements 自定义元素时，在客户端入口导入一次即可。') }}</p>
+    <NpmInstall id="elements"/>
     <template v-if="mode === 'Vue 3'">
       <p>{{ t('使用 Vite 编译 Vue 模板时，在现有插件配置中声明自定义元素。') }}</p>
       <Snippet :code="config"/>

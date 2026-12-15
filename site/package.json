@@ -1,0 +1,21 @@
+{
+  "name": "@pome-ui/site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "downloads": "node prepare-downloads.mjs",
+    "dev": "corepack pnpm downloads && vite --config ../vite.config.ts",
+    "build": "corepack pnpm downloads && vite build --config ../vite.config.ts && cp ../LICENSE dist/LICENSE.txt",
+    "preview": "vite preview --config ../vite.config.ts"
+  },
+  "dependencies": {
+    "@pome-ui/effects": "workspace:*",
+    "@pome-ui/elements": "workspace:*",
+    "@pome-ui/motion": "workspace:*",
+    "@pome-ui/vue": "workspace:*",
+    "lucide-vue-next": "^0.577.0",
+    "react": "19.2.4",
+    "react-dom": "19.2.4",
+    "vue": "^3.5.27"
+  }
+}

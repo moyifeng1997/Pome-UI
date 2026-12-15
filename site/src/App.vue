@@ -4,7 +4,7 @@ import { computed, defineAsyncComponent, onMounted, onUnmounted, ref, watch } fr
 import { ArrowRight, ChevronRight, Search, Moon, Sun, Menu, X } from 'lucide-vue-next'
 import { PDialog, PKbd, PInput, PBadge } from '@pome-ui/vue'
 import { vFeedback, vMarker, vMenu, vPage } from './siteMotion'
-import { directory, version } from './directory'
+import { directory } from './directory'
 import SiteStage from './SiteStage.vue'
 
 const GlassLab = defineAsyncComponent(() => import('./GlassLab.vue'))
@@ -94,7 +94,10 @@ watch(search, () => { term.value = ''; menu.value = false })
     <GuidePage v-else-if="page === 'guide'" />
     <article v-else-if="page==='changelog'" class="article">
       <h1>{{ t('更新日志') }}</h1>
-      <h2>Elements v0.4.0 · Vue v{{ version }} <PBadge>{{ t('中英文支持') }}</PBadge></h2>
+      <h2>npm <PBadge>@pome-ui</PBadge></h2>
+      <p>{{ t('Elements、Vue、Motion 和 Effects 已在 npm 公开发布，可独立安装。') }}</p>
+      <a class="link" href="#/guide">{{ t('通过 npm 安装') }} <ArrowRight :size="15"/></a>
+      <h2>Elements v0.4.0 · Vue v0.6.0 <PBadge>{{ t('中英文支持') }}</PBadge></h2>
       <p>{{ t('新增站点语言切换，组件内置文案支持中文和英文。') }}</p>
       <h2>Elements v0.3.0 · Vue v0.5.0 <PBadge>Liquid Glass</PBadge></h2>
       <p>{{ t('新增玻璃容器、五档材质、四种染色和可选指针高光。首页卡片、设置窗口与程序坞共用材质样式。') }}</p>
@@ -125,7 +128,7 @@ watch(search, () => { term.value = ''; menu.value = false })
       <h2>v0.1.0 <PBadge>{{ t('首个预览版') }}</PBadge></h2>
       <p>{{ t('新增 18 个基础组件，包含表单控件、日历、设置行和浮层。每个组件均提供可交互的示例与 Vue 源码。') }}</p>
       <p>{{ t('首页加入音乐播放器、控制中心和日历。音乐在本地合成，控制中心的 Wi-Fi 和蓝牙开关仅用于演示。') }}</p>
-      <a class="link" href="#/guide">{{ t('获取预览版') }} <ArrowRight :size="15"/></a>
+      <a class="link" href="#/guide">{{ t('查看安装指南') }} <ArrowRight :size="15"/></a>
     </article>
     <a v-else href="#/">{{ t('返回首页') }}</a>
   </main>

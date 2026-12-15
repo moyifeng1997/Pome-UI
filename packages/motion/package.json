@@ -17,6 +17,6 @@
     "./pome-motion.js": "./dist/pome-motion.js"
   },
   "scripts": {
-    "build": "vite build && cp src/index.d.ts dist/ && cp dist/pome-motion.js ../../site/public/"
+    "build": "vite build && cp src/index.d.ts dist/"
   }
 }

@@ -6,7 +6,7 @@ import { exampleCode } from './code'
 import Snippet from './Snippet.vue'
 import admin from './templates/admin.html?raw'
 import discover from './templates/discover.html?raw'
-import runtime from '../../packages/elements/dist/pome.js?raw'
+import runtime from '@pome-ui/elements?raw'
 
 const props = defineProps<{ slug?: string }>()
 const templates = [

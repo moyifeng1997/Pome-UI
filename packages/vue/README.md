@@ -1,6 +1,6 @@
 # Pome UI for Vue
 
-**简体中文** · [English](https://github.com/moyifeng1997/Pome-UI/blob/main/packages/vue/README.en.md) · [GitHub](https://github.com/moyifeng1997/Pome-UI) · [MIT 许可证](https://github.com/moyifeng1997/Pome-UI/blob/main/packages/vue/LICENSE)
+**简体中文** · [English](https://github.com/moyifeng1997/Pome-UI/blob/main/packages/vue/README.en.md) · [npm](https://www.npmjs.com/package/@pome-ui/vue) · [GitHub](https://github.com/moyifeng1997/Pome-UI) · [MIT 许可证](https://github.com/moyifeng1997/Pome-UI/blob/main/packages/vue/LICENSE)
 
 适用于 Vue 3.5+ 的 39 个组件，支持 TypeScript、双向绑定与插槽。可按需导入表单控件、响应式布局、数据表格、导航和浮层。
 
@@ -11,8 +11,6 @@
 ```sh
 npm install @pome-ui/vue
 ```
-
-如果目标版本尚未发布，在 [Pome UI 仓库](https://github.com/moyifeng1997/Pome-UI) 根目录安装依赖并运行 `corepack pnpm build:vue`。将 `site/public/pome-ui-vue-0.6.0.tgz` 复制到目标项目根目录，执行 `npm install ./pome-ui-vue-0.6.0.tgz` 并保留压缩包。
 
 在应用入口 `main.ts` 中引入一次样式。组件包会安装 Reka UI 并注册所需的自定义元素，使用 Vue 组件时无需另装 `@pome-ui/elements`。
 
@@ -109,6 +107,10 @@ const selected = ref<TableKey[]>([])
 在 `<html>` 上设置 `data-pome-theme="dark"` 启用深色模式。通过 `--p-accent`、`--p-surface` 和 `--p-text` 调整主题色、背景与文字。
 
 在本地文档站打开 `/#/components` 查看组件参数、插槽和示例。打开 `/#/layout` 和 `/#/glass` 调整布局与玻璃材质，复制生成的 Vue 代码。
+
+## 从源码安装
+
+如需测试本地修改，在 [Pome UI 仓库](https://github.com/moyifeng1997/Pome-UI) 根目录安装依赖并运行 `corepack pnpm build:vue`，再运行 `corepack pnpm --filter @pome-ui/vue pack`。将 `packages/vue/pome-ui-vue-0.6.0.tgz` 复制到目标项目根目录，执行 `npm install ./pome-ui-vue-0.6.0.tgz` 并保留压缩包。
 
 ## 开源许可
 

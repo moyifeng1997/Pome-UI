@@ -73,8 +73,12 @@ test('安装指南按包切换 npm 命令和对应语言的仓库文档', async 
     const file = lang === 'en' ? 'README.en.md' : 'README.md'
     for (const name of ['Elements','Vue','Motion','Effects']) {
       await guide.getByText(name,{exact:true}).click()
-      await expect(guide.locator('code')).toHaveText('npm install @pome-ui/' + name.toLowerCase())
-      await expect(guide.getByRole('link')).toHaveAttribute('href',
+      const pkg = '@pome-ui/' + name.toLowerCase()
+      await expect(guide.locator('.command')).toHaveText('npm install ' + pkg)
+      await expect(guide.locator('code')).toContainText("'" + pkg + "'")
+      await expect(guide.getByRole('link', {name:/npm/})).toHaveAttribute('href','https://www.npmjs.com/package/' + pkg)
+      if (lang === 'en') await expect(guide).not.toContainText(/\p{Script=Han}/u)
+      await expect(guide.getByRole('link',{name:/GitHub/})).toHaveAttribute('href',
         'https://github.com/moyifeng1997/Pome-UI/blob/main/packages/' + name.toLowerCase() + '/' + file)
     }
     expect(await guide.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true)

@@ -16,8 +16,8 @@ const repo = 'https://github.com/moyifeng1997/Pome-UI'
 const questions = [
   [t('个人项目和商业产品都可以用吗？'), t('可以。Pome UI 采用 MIT 许可证，允许修改、分发和商用。复制或分发全部或重要部分时，请保留版权和许可声明。')],
   [t('不用框架，能直接在 HTML 里用吗？'), t('可以。把 pome.js 放在 HTML 文件旁，加载一次脚本就能使用全部自定义元素。脚本已包含样式。')],
-  [t('React 和 Vue 项目怎么接入？'), t('目前提供本地预览包。React 19 可以使用 Elements 自定义元素。Vue 3 支持同一套标签，Vue 3.5 及以上还可以使用带类型声明和插槽的 Vue 组件包。安装步骤见接入指南。')],
-  [t('能只用动画库吗？'), t('可以单独下载 pome-motion.js，在普通网页或框架项目中使用。系统开启减弱动态效果时，动画会自动跳过。')],
+  [t('React 和 Vue 项目怎么接入？'), t('React 19 和 Vue 3 可以安装 @pome-ui/elements，导入一次即可使用自定义元素。Vue 3.5+ 项目需要 v-model 和插槽时，安装 @pome-ui/vue 并引入样式。')],
+  [t('能只用动画库吗？'), t('运行 npm install @pome-ui/motion 即可独立使用动画库。普通 HTML 页面也可以直接加载 pome-motion.js。')],
   [t('如何切换语言和主题？'), t('文档站右上角可以切换中英文和明暗主题。在自己的项目中，给 html 设置 lang="en" 启用英文，设置 data-pome-theme="dark" 启用深色模式。')],
 ]
 
@@ -135,6 +135,7 @@ onUnmounted(() => {
     <a href="#/guide">{{ t('接入指南') }}</a>
     <a href="#/settings">{{ t('体验设置中心') }}</a>
     <a href="#/changelog">{{ t('版本记录') }}</a>
+    <a href="https://www.npmjs.com/org/pome-ui">npm</a>
     <a :href="repo">GitHub</a>
     <a :href="repo + '/blob/main/LICENSE'">{{ t('MIT 许可证') }}</a>
   </footer>

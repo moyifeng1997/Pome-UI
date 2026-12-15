@@ -1,9 +1,10 @@
 <script setup lang="ts">
+import NpmInstall from './NpmInstall.vue'
 import { computed, ref } from 'vue'
 import { Download, ArrowUpRight } from 'lucide-vue-next'
 import { PGlass, PSegmented } from '@pome-ui/vue'
 import { t } from './language'
-import { tarball, elementsPackage } from './directory'
+import { archive } from './npmPackages'
 import { glassCode } from './glassCode'
 import Snippet from './Snippet.vue'
 
@@ -13,7 +14,8 @@ const material = computed(() => (['thin', 'regular', 'thick'] as const)[material
 const frameworks = ['HTML', 'React 19', 'Vue']
 const framework = ref(frameworks[0])
 const code = computed(() => glassCode(framework.value, material.value, 'neutral', 28, true))
-const file = computed(() => framework.value === 'HTML' ? 'pome.js' : framework.value === 'Vue' ? tarball : elementsPackage)
+const packageId = computed(() => framework.value === 'Vue' ? 'vue' : 'elements')
+const file = computed(() => framework.value === 'HTML' ? 'pome.js' : archive(packageId.value))
 </script>
 
 <template>
@@ -26,6 +28,7 @@ const file = computed(() => framework.value === 'HTML' ? 'pome.js' : framework.v
     </div>
     <div class="editor" data-pome-theme="dark">
       <PSegmented v-model="framework" :options="frameworks" :label="t('示例框架')"/>
+      <NpmInstall v-if="framework !== 'HTML'" :id="packageId"/>
       <Snippet :key="code" :code="code"/>
       <div class="acquire">
         <a :href="'./'+file" download>
@@ -44,6 +47,7 @@ const file = computed(() => framework.value === 'HTML' ? 'pome.js' : framework.v
 .art .p-glass {width:min(82%,320px);display:grid;place-items:center;min-height:138px;font-size:clamp(24px,2.4vw,34px);letter-spacing:-.045em;text-shadow:0 1px 12px var(--p-surface)}
 .art .p-segments {position:absolute;bottom:28px;background:var(--p-surface);box-shadow:var(--p-shadow)}
 .editor {min-width:0;background:#141c2c;color:#f1f5ff;padding:24px 28px;display:flex;align-items:start;flex-direction:column}
+.editor .npm-install {margin-top:16px;--p-link:#9bcaff;--p-surface:#1b293f}
 .editor .p-segments {background:#ffffff12;--p-raised:#414e65}
 .editor :deep(.p-segments span) {padding-inline:12px}
 .editor :deep(.snippet) {margin:0;width:100%;flex:1;display:grid;align-content:center;min-width:0;grid-template-columns:minmax(0,1fr)}
@@ -53,7 +57,7 @@ const file = computed(() => framework.value === 'HTML' ? 'pome.js' : framework.v
 .acquire a {display:inline-flex;align-items:center;gap:6px;color:#bcd8ff}
 .acquire a:hover {color:#fff}
 @media(min-width:961px) {
-  .editor :deep(.snippet button) {top:-33px}
+  .editor .p-segments + .snippet :deep(button) {top:-33px}
 }
 @media(max-width:960px){
   .starter {grid-template-columns:1fr}

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import NpmInstall from './NpmInstall.vue'
 import { t } from './language'
 import { glassCode } from './glassCode'
 import { computed, ref } from 'vue'
@@ -84,6 +85,7 @@ function reset() {
       <h2>{{ t('材质代码') }}</h2>
       <PSegmented v-model="language" :label="t('代码语言')" :options="[t('原生 JS'),'React 19','Vue']"/>
     </div>
+    <NpmInstall v-if="language !== t('原生 JS')" :id="language === 'Vue' ? 'vue' : 'elements'"/>
     <Snippet :key="source" :code="source"/>
     <p>{{ t('将容器放在图片或渐变上即可看到模糊效果。系统开启降低透明度或高对比度时会显示实色背景。') }}<a class="link" href="#/guide">{{ t('查看安装指南') }}</a></p>
   </div>

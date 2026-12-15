@@ -1,6 +1,6 @@
 # Pome Elements
 
-**简体中文** · [English](https://github.com/moyifeng1997/Pome-UI/blob/main/packages/elements/README.en.md) · [GitHub](https://github.com/moyifeng1997/Pome-UI) · [MIT 许可证](https://github.com/moyifeng1997/Pome-UI/blob/main/packages/elements/LICENSE)
+**简体中文** · [English](https://github.com/moyifeng1997/Pome-UI/blob/main/packages/elements/README.en.md) · [npm](https://www.npmjs.com/package/@pome-ui/elements) · [GitHub](https://github.com/moyifeng1997/Pome-UI) · [MIT 许可证](https://github.com/moyifeng1997/Pome-UI/blob/main/packages/elements/LICENSE)
 
 使用 39 个原生 JavaScript 自定义元素构建表单、响应式布局、导航和数据表格。组件通过 Shadow DOM 封装样式，可用于 HTML、React 19 和 Vue 3。
 
@@ -11,8 +11,6 @@
 ```sh
 npm install @pome-ui/elements
 ```
-
-如果目标版本尚未发布，在 [Pome UI 仓库](https://github.com/moyifeng1997/Pome-UI) 根目录安装依赖并运行 `corepack pnpm build:elements`。将 `site/public/pome-ui-elements-0.4.0.tgz` 复制到目标项目根目录，执行 `npm install ./pome-ui-elements-0.4.0.tgz` 并保留压缩包。
 
 在浏览器入口 `main.js` 中引入一次模块即可。使用服务端渲染时，服务器输出标签，浏览器加载模块并注册组件。脚本和模块两种方式任选一种。
 
@@ -120,6 +118,10 @@ const on = ref(true)
 在 `<html>` 上设置 `data-pome-theme="dark"` 启用深色模式。通过 `--p-accent`、`--p-surface` 和 `--p-text` 调整主题色、背景与文字。
 
 使用支持 Custom Elements、Shadow DOM、可构造样式表和 ElementInternals 的现代浏览器。浮层还会使用 Dialog 和 Popover API。文档站的 `/native.html`、`/react.html` 和 `/vue.html` 提供可运行的示例。
+
+## 从源码安装
+
+如需测试本地修改，在 [Pome UI 仓库](https://github.com/moyifeng1997/Pome-UI) 根目录安装依赖并运行 `corepack pnpm build:elements`，再运行 `corepack pnpm --filter @pome-ui/elements pack`。将 `packages/elements/pome-ui-elements-0.4.0.tgz` 复制到目标项目根目录，执行 `npm install ./pome-ui-elements-0.4.0.tgz` 并保留压缩包。
 
 ## 开源许可
 

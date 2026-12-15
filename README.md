@@ -8,16 +8,75 @@ Pome UI 是一套受 Apple 界面设计启发的 Web 组件库。你可以直接
 
 按需选择一个包。React 19 使用 `@pome-ui/elements`。Vue 3.5+ 项目如果需要 `v-model` 和插槽，直接使用 `@pome-ui/vue` 即可。动画和背景特效可以单独安装。
 
-下表中的 npm 命令适用于已发布的版本。首次发布前，请按下方步骤从源码构建并安装本地包。
+在应用的 `package.json` 所在目录执行所需命令。点击包名查看 npm 上的版本、依赖和安装统计。
 
-| 使用场景 | 接入指南 | npm 安装命令 |
-| --- | --- | --- |
-| HTML、React 19 或 Vue 3 的原生标签 | [@pome-ui/elements](packages/elements/README.md) | `npm install @pome-ui/elements` |
-| Vue 3.5+ 的组件、插槽与双向绑定 | [@pome-ui/vue](packages/vue/README.md) | `npm install @pome-ui/vue` |
-| 独立动画、手势与视差 | [@pome-ui/motion](packages/motion/README.md) | `npm install @pome-ui/motion` |
-| Three.js 液态雾气背景与 Canvas 回退 | [@pome-ui/effects](packages/effects/README.md) | `npm install @pome-ui/effects` |
+| 使用场景 | npm 包 | 安装命令 | 文档 |
+| --- | --- | --- | --- |
+| HTML、React 19 或 Vue 3 的原生标签 | [@pome-ui/elements](https://www.npmjs.com/package/@pome-ui/elements) | `npm install @pome-ui/elements` | [用法](packages/elements/README.md) |
+| Vue 3.5+ 的组件、插槽与双向绑定 | [@pome-ui/vue](https://www.npmjs.com/package/@pome-ui/vue) | `npm install @pome-ui/vue` | [用法](packages/vue/README.md) |
+| 独立动画、手势与视差 | [@pome-ui/motion](https://www.npmjs.com/package/@pome-ui/motion) | `npm install @pome-ui/motion` | [用法](packages/motion/README.md) |
+| Three.js 液态雾气背景与 Canvas 回退 | [@pome-ui/effects](https://www.npmjs.com/package/@pome-ui/effects) | `npm install @pome-ui/effects` | [用法](packages/effects/README.md) |
+
+## 快速开始
+
+### 原生 JS 和 React 19
+
+在客户端入口导入 `@pome-ui/elements`。组件会自动注册并加载样式。在原生 JS 项目的 `main.js` 中添加一个开关。
+
+```js
+import '@pome-ui/elements'
+
+const toggle = document.createElement('pome-switch')
+toggle.setAttribute('label', '通知')
+toggle.addEventListener('change', () => console.log(toggle.checked))
+document.body.append(toggle)
+```
+
+在 React 19 项目的 `App.jsx` 中可以直接使用自定义标签。
+
+```jsx
+import '@pome-ui/elements'
+
+export default function App() {
+  return <pome-switch label="通知" onchange={e => console.log(e.target.checked)} />
+}
+```
+
+### Vue 3.5+
+
+将以下示例放入 `App.vue`。整个应用只需引入一次样式。
+
+```vue
+<script setup>
+import { ref } from 'vue'
+import { PSwitch } from '@pome-ui/vue'
+import '@pome-ui/vue/style.css'
+
+const enabled = ref(true)
+</script>
+
+<template>
+  <PSwitch v-model="enabled" label="通知" />
+</template>
+```
+
+### 动画与背景特效
+
+下面的示例同时使用 `@pome-ui/motion` 和 `@pome-ui/effects`。在页面中添加 `<div id="hero" style="height: 60vh"></div>`，然后在客户端入口运行动画。
+
+```js
+import { animate } from '@pome-ui/motion'
+import { Aurora } from '@pome-ui/effects'
+
+const field = Aurora.mount('#hero', { dark: true })
+const intro = animate('#hero', 'fadeIn', { duration: 450 })
+```
+
+在页面组件卸载时调用 `intro.cancel()` 和 `field.dispose()`，释放动画、画布和监听器。
 
 ## 本地构建与预览
+
+`packages/` 下的四个 npm 包独立构建，`site/` 是私有的文档站工作区。`corepack pnpm build:lib` 只生成各包的 `dist/`。`corepack pnpm build:site` 构建组件库并由官网准备下载文件、生成 `site/dist/`。更新官网无需发布 npm 包。
 
 使用支持 Corepack 的 Node.js 22.12+ 或 24。在仓库根目录运行以下命令。
 
@@ -26,7 +85,7 @@ corepack pnpm install --frozen-lockfile
 corepack pnpm dev
 ```
 
-打开终端显示的网址，进入 `/#/guide` 查看安装指南，或在 `/#/components` 试用组件。开发命令会先构建四个包，也可以单独运行 `corepack pnpm build:lib`。将 `site/public/` 中所需的脚本或安装包复制到你的项目。
+打开终端显示的网址，进入 `/#/guide` 查看安装指南，或在 `/#/components` 试用组件。开发命令会先构建四个包。将 `site/public/` 中所需的脚本或安装包复制到你的项目。
 
 例如，将 Vue 安装包复制到目标项目的 `package.json` 旁，在该目录执行 `npm install ./pome-ui-vue-0.6.0.tgz`。请保留压缩包，方便重新安装依赖。
 
@@ -125,7 +184,7 @@ corepack pnpm dev
 
 打开 `/#/motion/components` 体验列表重排、侧滑操作、底部抽屉、通知堆叠、图片揭示和数字滚动。
 
-打开 `/#/motion/interactive` 体验 6 个原生交互动效，支持复制示例 JavaScript 或完整 HTML。交互页直接使用浏览器脚本，修改相关源码后运行 `corepack pnpm build:motion` 刷新预览。
+打开 `/#/motion/interactive` 体验 6 个原生交互动效，支持复制示例 JavaScript 或完整 HTML。交互页直接使用浏览器脚本，修改相关源码后运行 `corepack pnpm build:motion` 和 `corepack pnpm --dir site downloads` 刷新预览。
 
 打开 `/#/motion` 从入场、退场、强调和特效四组中选择 32 种预设，调整时长和逐项间隔，复制原生 JS、React 或 Vue 示例。动画库可单独加载。将 `site/public/pome-motion.js` 放到 HTML 文件旁后即可使用。
 
@@ -145,9 +204,9 @@ corepack pnpm dev
 项目固定使用 pnpm 10.28.2。首页展示可操作的播放器、控制中心和日历。音乐由浏览器本地合成，开关不改变系统设置，背景亮度仅作用于当前页面。使用 ⌘ K 或 Ctrl K 搜索组件。
 
 - `packages/core` 存放两个入口共享的 JavaScript 逻辑与主题样式。
-- `packages/elements/src` 存放原生自定义元素和类型声明。运行 `corepack pnpm build:elements` 刷新独立脚本与安装包。
+- `packages/elements/src` 存放原生自定义元素和类型声明。运行 `corepack pnpm build:elements` 构建独立脚本。
 - `packages/motion/src` 存放动画库与类型声明。运行 `corepack pnpm build:motion` 刷新脚本与模块包。
-- `packages/effects/src` 存放可选的液态雾气背景模块。运行 `corepack pnpm build:effects` 刷新安装包。
+- `packages/effects/src` 存放可选的液态雾气背景模块。运行 `corepack pnpm build:effects` 构建特效模块。
 - `packages/vue/src` 存放原有 Vue 组件与导出入口。
 - `site/src/examples` 存放可运行的单文件示例，同时用于文档代码展示。
 - `site/src/directory.ts` 维护组件目录，首页搜索复用这份数据。组件文档通过 `site/src/catalog.ts` 加载示例和源码，参数说明在 `site/src/api.ts`。
@@ -164,26 +223,9 @@ corepack pnpm test:e2e
 
 浏览器测试默认使用 5197 端口，可用环境变量 `POME_PORT` 指定端口。
 
-`build` 执行类型检查、构建组件库、生成安装包并构建站点。各包产物在对应的 `packages/*/dist`，静态站点在 `site/dist`。开发服务通过源码热更新，修改组件后运行 `corepack pnpm build:lib` 刷新下载包。
+`build` 执行类型检查、构建组件库、生成安装包并构建站点。各包产物在对应的 `packages/*/dist`，静态站点在 `site/dist`。开发服务通过源码热更新，修改组件后运行 `corepack pnpm build:lib` 和 `corepack pnpm --dir site downloads` 刷新下载包。
 
-## 在其他 Vue 项目使用
-
-在 Vue 3.5+ 项目中，按上面的安装说明添加 `@pome-ui/vue`。
-
-在入口文件引入一次 `import '@pome-ui/vue/style.css'`，随后可按需导入组件。
-
-```vue
-<script setup lang="ts">
-import { ref } from 'vue'
-import { PSwitch } from '@pome-ui/vue'
-
-const enabled = ref(true)
-</script>
-
-<template>
-  <PSwitch v-model="enabled" label="接收通知" />
-</template>
-```
+## Vue 主题
 
 在 `<html>` 上设置 `data-pome-theme="dark"` 启用深色主题。可通过 CSS 变量 `--p-accent`、`--p-surface`、`--p-text` 等定制外观。
 

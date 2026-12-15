@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { archive } from './npmPackages'
 import { exampleCode } from './code'
 import { t } from './language'
 import { computed, ref } from 'vue'
@@ -98,7 +99,7 @@ const code = computed(() => mode.value === t('完整 HTML') ? html.value :
     <Snippet :key="active.id + mode" :code="code"/>
     <p>{{ t('下载页面顶部的 pome-motion.js，与完整 HTML 放在同一目录即可运行。') }}{{ components ? t('侧滑和抽屉支持点击或键盘展开，按 Esc 收起。') : t('玻璃、磁吸与景深支持方向键控制，按 Esc 回到中心。') }}</p>
     <p>{{ t('React 和 Vue 可从') }} <code>@pome-ui/motion</code> {{ t('导入同名函数。在挂载后传入 DOM 引用，卸载时调用返回的清理函数。如果返回的是动画控制器，则调用') }} <code>cancel()</code>。</p>
-    <a class="link" download href="./pome-ui-motion-0.4.0.tgz">{{ t('下载模块包') }}</a>
+    <a class="link" download :href="'./' + archive('motion')">{{ t('下载模块包') }}</a>
   </div>
 </template>
 

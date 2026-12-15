@@ -5,23 +5,18 @@
   "type": "module",
   "packageManager": "pnpm@10.28.2",
   "scripts": {
-    "dev": "corepack pnpm build:lib && vite",
+    "dev": "corepack pnpm build:lib && corepack pnpm --dir site dev",
     "typecheck": "vue-tsc --noEmit",
-    "build:lib": "corepack pnpm build:vue && corepack pnpm build:elements && corepack pnpm build:motion && corepack pnpm build:effects",
-    "build:effects": "corepack pnpm --filter @pome-ui/effects build && corepack pnpm --filter @pome-ui/effects pack --pack-destination site/public",
-    "build": "corepack pnpm typecheck && corepack pnpm build:lib && vite build && cp LICENSE site/dist/LICENSE.txt",
-    "preview": "vite preview",
+    "build:lib": "corepack pnpm --filter \"./packages/*\" run build",
+    "build:vue": "corepack pnpm --filter @pome-ui/vue build",
+    "build:elements": "corepack pnpm --filter @pome-ui/elements build",
+    "build:motion": "corepack pnpm --filter @pome-ui/motion build",
+    "build:effects": "corepack pnpm --filter @pome-ui/effects build",
+    "build:site": "corepack pnpm build:lib && corepack pnpm --dir site build",
+    "build": "corepack pnpm typecheck && corepack pnpm build:site",
+    "preview": "corepack pnpm --dir site preview",
     "test": "vitest run",
-    "test:e2e": "playwright test",
-    "build:vue": "corepack pnpm --filter @pome-ui/vue build && corepack pnpm --filter @pome-ui/vue pack --pack-destination site/public",
-    "build:elements": "corepack pnpm --filter @pome-ui/elements build && corepack pnpm --filter @pome-ui/elements pack --pack-destination site/public",
-    "build:motion": "corepack pnpm --filter @pome-ui/motion build && corepack pnpm --filter @pome-ui/motion pack --pack-destination site/public"
-  },
-  "dependencies": {
-    "@pome-ui/effects": "workspace:*",
-    "@pome-ui/vue": "workspace:*",
-    "lucide-vue-next": "^0.577.0",
-    "vue": "^3.5.27"
+    "test:e2e": "playwright test"
   },
   "devDependencies": {
     "@playwright/test": "1.58.2",
@@ -29,11 +24,10 @@
     "@vitejs/plugin-vue": "^6.0.3",
     "@vue/test-utils": "^2.4.6",
     "jsdom": "^27.4.0",
-    "react": "19.2.4",
-    "react-dom": "19.2.4",
     "typescript": "~5.9.3",
     "vite": "^7.3.1",
     "vitest": "^4.0.18",
+    "vue": "^3.5.27",
     "vue-tsc": "^3.2.6"
   }
 }

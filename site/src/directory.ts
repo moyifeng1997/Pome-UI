@@ -58,6 +58,3 @@ export const directory = entries.map(([name, title, description]) => ({
   get title() { return t(title) },
   get description() { return t(description) },
 }))
-export const version = '0.6.0'
-export const tarball = `pome-ui-vue-${version}.tgz`
-export const elementsPackage = 'pome-ui-elements-0.4.0.tgz'

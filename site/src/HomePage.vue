@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import NpmInstall from './NpmInstall.vue'
 import { t } from './language'
 import { paper } from './lightField'
 import { ArrowRight, ChevronRight, LayoutGrid, AudioLines, Check, Pause, Play } from 'lucide-vue-next'
@@ -24,6 +25,7 @@ const wallpapers = [t('海蓝'),t('紫藤'),t('蔷薇'),t('薄荷')]
         <a class="primary" href="#/guide">{{ t('快速开始') }} <ArrowRight :size="18"/></a>
         <a href="#/components"><LayoutGrid :size="17"/>{{ t('浏览组件') }}</a>
       </div>
+      <NpmInstall/>
       <div class="frameworks" role="group" :aria-label="t('运行示例')">
         <a href="./native.html">
           <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -75,10 +77,10 @@ const wallpapers = [t('海蓝'),t('紫藤'),t('蔷薇'),t('薄荷')]
 [data-pome-theme=dark] .intro h1 {color:var(--p-text)}
 .intro p {font-size:clamp(23px,2.05vw,31px);font-weight:500;letter-spacing:-.035em;line-height:1.35;color:color-mix(in srgb,var(--p-text) 72%,var(--p-muted))}
 .intro p span {display:block;margin-top:8px;font-size:clamp(15px,1.3vw,18px);font-weight:400;line-height:1.5;letter-spacing:normal;color:var(--p-muted);text-wrap:balance}
-.cta {margin:30px 0 32px;gap:14px}
+.cta {margin:26px 0 18px;gap:14px}
 .cta a {height:52px;padding:0 25px;gap:9px;font-size:16px;font-weight:550;border-radius:28px;background:var(--p-surface);box-shadow:0 0 0 1px var(--p-line),0 3px 7px #1427580b}
 .cta .primary {color:white;background:linear-gradient(180deg,#127aff,#0666df);box-shadow:inset 0 0 0 1px #0264da88,0 6px 14px #075edd2b}
-.frameworks {gap:21px}
+.frameworks {gap:21px;margin-top:21px}
 .frameworks a {position:relative;gap:8px;font-size:14px;color:color-mix(in srgb,var(--p-muted) 75%,var(--p-text));font-weight:550}
 .frameworks a::before {content:'';position:absolute;inset:-9px -7px}
 .frameworks svg {width:21px;height:21px}
@@ -105,16 +107,24 @@ const wallpapers = [t('海蓝'),t('紫藤'),t('蔷薇'),t('薄荷')]
   .swatches {position:relative;left:auto;top:auto;transform:none;width:fit-content;margin:26px auto 0;padding:4px 10px;gap:5px}
   .hero-body {grid-template-columns:1fr;gap:22px;width:100%}
   .intro {justify-items:center;text-align:center;padding:0}
+  .frameworks {margin-top:14px}
   .intro h1 {font-size:clamp(64px,11vw,92px);margin:20px 0 10px}
-  .cta {margin:26px 0 24px}
+  .cta {margin:18px 0 12px}
   .showcase {width:min(94%,860px);margin:auto}
+}
+@media(min-width:761px) and (max-width:950px) {
+  .intro {grid-template-columns:auto auto;column-gap:14px}
+  .intro > * {grid-column:1/-1}
+  .intro > .cta {grid-column:1}
+  .intro > .npm-install {grid-column:2;align-self:center}
+  .frameworks {margin-top:6px}
 }
 @media(max-width:760px){
   .hero-body {gap:6px}
   .intro h1 {font-size:clamp(62px,18vw,82px);margin:16px 0 8px}
   .intro p {font-size:clamp(19px,5.4vw,24px)}
   .intro p span {margin-top:5px;font-size:14px}
-  .cta {margin:22px 0 19px;gap:10px}
+  .cta {margin:18px 0 12px;gap:10px}
   .cta a {height:46px;font-size:14px;padding:0 18px}
   .frameworks {gap:18px}
   .frameworks a {font-size:13px;gap:6px}

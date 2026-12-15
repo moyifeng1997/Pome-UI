@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { archive } from './npmPackages'
+import NpmInstall from './NpmInstall.vue'
 import { t } from './language'
 import { computed, defineAsyncComponent, onMounted, onUnmounted, ref, watch } from 'vue'
 import {
@@ -137,6 +139,7 @@ onUnmounted(() => group?.cancel())
       <h1>Pome Motion</h1>
       <a class="download" href="./pome-motion.js" download :aria-label="t('下载 pome-motion.js')"><Download :size="17"/><span>{{ t('下载 pome-motion.js') }}</span></a>
     </div>
+    <NpmInstall id="motion"/>
     <div class="motion-tabs">
       <a href="#/motion" :aria-current="!interactive ? 'page' : undefined">{{ t('预设动画') }} <small>{{ presets.length }}</small></a>
       <a href="#/motion/interactive" :aria-current="section === 'interactive' ? 'page' : undefined">{{ t('交互动效') }} <small>6</small></a>
@@ -182,8 +185,7 @@ onUnmounted(() => group?.cancel())
         <a class="link" :href="'./' + demo + '.html'">{{ t('独立示例') }} <ArrowUpRight :size="16"/></a>
       </div>
       <div v-if="mode !== t('原生 JS')" class="install">
-        <a class="link" download href="./pome-ui-motion-0.4.0.tgz"><Download :size="15"/>{{ t('下载模块包') }}</a>
-        <code>npm install ./pome-ui-motion-0.4.0.tgz</code>
+        <a class="link" download :href="'./' + archive('motion')"><Download :size="15"/>{{ t('下载模块包') }}</a>
       </div>
       <p v-if="presetGroups.exit.includes(preset)" class="exit-note">{{ t('预览会自动淡入图标，方便重播。实际使用时，可在整组退场完成后隐藏或移除元素。取消动画也会结束等待。') }}</p>
       <Snippet :key="mode" :code="code"/>
@@ -207,6 +209,7 @@ group.finished.then(() => console.log(t('动画已结束或取消')))"/>
 <style scoped>
 .heading,.source-head,.install,.transport,.transport button {display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 .heading {justify-content:space-between;margin-bottom:30px}
+.npm-install {margin-bottom:22px}
 .motion-tabs {position:relative;display:flex;gap:24px;border-bottom:1px solid var(--p-line);margin-bottom:24px}
 .motion-tabs a {display:flex;align-items:center;gap:7px;padding-bottom:12px;font-weight:550;color:var(--p-muted);border-bottom:2px solid transparent}
 .motion-tabs small {font-size:12px;background:var(--p-soft);color:inherit;border-radius:14px;padding:1px 7px}
@@ -242,7 +245,6 @@ group.finished.then(() => console.log(t('动画已结束或取消')))"/>
 .source-head h2 {margin:0}
 .source-head .link {margin-left:auto}
 .install {margin-top:18px}
-.install code {font-size:13px;overflow-wrap:anywhere}
 @media(max-width:880px){
   .studio {grid-template-columns:1fr;gap:16px}
   .stage {min-height:clamp(248px,52vw,350px)}

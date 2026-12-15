@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import NpmInstall from './NpmInstall.vue'
 import { t, isEnglish } from './language'
 import { computed, onMounted, onUnmounted, ref } from 'vue'
 import { ArrowLeft, ArrowRight, RotateCcw } from 'lucide-vue-next'
@@ -58,6 +59,7 @@ const code = computed(() => {
     <div class="cell">正文</div>
   </PSplit>`
   return `<script setup lang="ts">
+import '@pome-ui/vue/style.css'
 import { ${components} } from '@pome-ui/vue'
 <\/script>
 
@@ -128,6 +130,7 @@ ${body}
       <h2>{{ t('当前配置') }}</h2>
       <a class="link" :href="'#/components/'+target">P{{ target }} {{ t('文档') }} <ArrowRight :size="15"/></a>
     </div>
+    <NpmInstall id="vue"/>
     <Snippet :code="code" />
     <h2>{{ t('用布局搭建完整页面') }}</h2>
     <PGrid :min-width="260" :gap="16">
