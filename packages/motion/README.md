@@ -1,6 +1,6 @@
 # Pome Motion
 
-**简体中文** · [English](README.en.md)
+**简体中文** · [English](README.en.md) · [MIT 许可证](./LICENSE)
 
 独立的原生 JavaScript 动画库，基于 Web Animations API，无运行时依赖。可用于 HTML 元素、Pome 自定义元素，以及 React 和 Vue 组件中的 DOM 引用。
 
@@ -125,3 +125,7 @@ onUnmounted(() => stop?.())
 - 返回的控制器可暂停 `pause()`、继续 `play()`、提前结束 `finish()` 或取消 `cancel()`。全部结束或取消后 `finished` 会兑现。动画期间使用首帧填充延迟，结束后回到元素原有样式。重播时再次调用 `animate`，同一元素上前一次 Pome Motion 动画会被替换。
 - `inView(target, effect, options?)` 在元素进入视口时播放，默认仅一次。用 `once: false` 重复触发。返回的函数停止观察并取消仍在播放的动画。浏览器缺少 IntersectionObserver 时保持内容可见。
 - 系统开启减弱动态效果、浏览器缺少 Element.animate 或时长为 0 时跳过动画。播放中开启减弱动态效果也会取消动画。React 推荐在 effect 清理函数中取消，Vue 推荐在 onUnmounted 取消。
+
+## 开源许可
+
+Pome UI 采用 [MIT 许可证](./LICENSE)。你可以免费使用、修改、分发和商用，也可以将它集成到闭源产品中。复制或分发软件的全部或重要部分时，请保留版权声明和许可声明。

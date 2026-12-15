@@ -1,6 +1,6 @@
 # Pome UI for Vue
 
-**简体中文** · [English](README.en.md)
+**简体中文** · [English](README.en.md) · [MIT 许可证](./LICENSE)
 
 适用于 Vue 3.5+ 的 39 个组件，支持 TypeScript、双向绑定与插槽。可按需导入表单控件、响应式布局、数据表格、导航和浮层。
 
@@ -107,3 +107,7 @@ const selected = ref<TableKey[]>([])
 在 `<html>` 上设置 `data-pome-theme="dark"` 启用深色模式。通过 `--p-accent`、`--p-surface` 和 `--p-text` 调整主题色、背景与文字。
 
 在本地文档站打开 `/#/components` 查看组件参数、插槽和示例。打开 `/#/layout` 和 `/#/glass` 调整布局与玻璃材质，复制生成的 Vue 代码。
+
+## 开源许可
+
+Pome UI 采用 [MIT 许可证](./LICENSE)。你可以免费使用、修改、分发和商用，也可以将它集成到闭源产品中。复制或分发软件的全部或重要部分时，请保留版权声明和许可声明。

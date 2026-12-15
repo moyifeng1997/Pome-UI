@@ -1,6 +1,6 @@
 # Pome Motion
 
-[简体中文](README.md) · **English**
+[简体中文](README.md) · **English** · [MIT License](./LICENSE)
 
 Pome Motion is a standalone JavaScript animation library built on the Web Animations API. It has no runtime dependencies. Animate HTML elements, Pome custom elements or DOM refs in React and Vue.
 
@@ -131,3 +131,7 @@ During a group exit, elements that finish early stay transparent until the group
 - The controller exposes `pause()`, `play()`, `finish()` and `cancel()`. Its `finished` promise resolves when every animation finishes or is canceled. The first frame fills the delay. Original styles return after playback. Calling `animate` again replaces the previous Pome Motion animation on that element.
 - `inView(target, effect, options?)` plays once on viewport entry by default. Set `once: false` to replay. Call the returned function to stop observing and cancel active animations. Content stays visible when the browser lacks IntersectionObserver.
 - The library skips animation for reduced motion, zero duration or missing `Element.animate` support. Enabling reduced motion during playback cancels active animations. Cancel on cleanup in React or in `onUnmounted` in Vue.
+
+## License
+
+Pome UI uses the [MIT License](./LICENSE). You can use, modify, distribute and sell the software, including as part of a closed-source product. Keep the copyright and permission notices in all copies or substantial portions of the software.

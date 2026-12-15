@@ -1,6 +1,6 @@
 # Pome Elements
 
-[简体中文](README.md) · **English**
+[简体中文](README.md) · **English** · [MIT License](./LICENSE)
 
 Build forms, responsive layouts, navigation and tables with 39 JavaScript custom elements. The components encapsulate their styles in Shadow DOM and work in HTML, React 19 and Vue 3.
 
@@ -118,3 +118,7 @@ Set `<html lang="en">` before mounting to enable English. Chinese is the default
 Set `data-pome-theme="dark"` on `<html>` for dark mode. Customize `--p-accent`, `--p-surface` and `--p-text` for accent, surface and text colors.
 
 Use a modern browser with Custom Elements, Shadow DOM, constructable stylesheets and ElementInternals. Overlays also use the Dialog and Popover APIs. Try the working examples at `/native.html`, `/react.html` and `/vue.html` on the local docs site.
+
+## License
+
+Pome UI uses the [MIT License](./LICENSE). You can use, modify, distribute and sell the software, including as part of a closed-source product. Keep the copyright and permission notices in all copies or substantial portions of the software.

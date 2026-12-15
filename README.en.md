@@ -1,6 +1,6 @@
 # Pome UI
 
-[简体中文](README.md) · **English**
+[简体中文](README.md) · **English** · [MIT License](./LICENSE)
 
 Pome UI is an Apple-inspired Web component library. Use 39 custom elements in HTML, React 19 or Vue 3, or choose typed Vue components for Vue 3.5+. The independent motion library includes 32 presets, gestures and scroll parallax.
 
@@ -257,3 +257,9 @@ const selected = ref<TableKey[]>([])
 - Choose a stable, unique string or number for each row key. Select all affects only the current page. Selections survive page and filter changes. Remove deleted keys from `selected` when you permanently delete rows.
 - Local tables search raw column values, sort and then paginate. Provide `compare(a, b)` on a column for custom ordering. Bind `v-model:sort` and `v-model:page` to read or control state.
 - For server pagination, supply only the current page of rows, omit `query` and `page-size` and disable local sorting. Fetch data in the parent, bind a separate `PPagination` to the server total and page number, and set `loading` during requests.
+
+## License
+
+Pome UI uses the [MIT License](./LICENSE). You can use, modify, distribute and sell the software, including as part of a closed-source product. Keep the copyright and permission notices in all copies or substantial portions of the software.
+
+Third-party dependencies and brand marks retain their respective licenses and rights. [Emil Kowalski’s design engineering skill](.agents/skills/emil-design-eng/LICENSE) retains its original MIT notice. The docs build writes bundled dependency licenses to `site/dist/THIRD-PARTY-LICENSES.md`.

@@ -9,6 +9,7 @@ export default defineConfig({
     isCustomElement: tag => tag.startsWith('pome-'),
   } } })],
   build: {
+    license: { fileName: 'THIRD-PARTY-LICENSES.md' },
     rollupOptions: {
       input: ['index', 'react', 'vue'].map(name => resolve('site', name + '.html')),
     },

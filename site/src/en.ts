@@ -69,6 +69,7 @@ export default {
   "种动画预设，体验手势和组件动效。": "presets, gestures and component effects.",
   "下载 pome.js": "Download pome.js",
   "版本记录": "Changelog",
+  "MIT 许可证": "MIT License",
   "控制中心": "Control Center",
   "音乐播放器": "Music player",
   "日历": "Calendar",

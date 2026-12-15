@@ -68,6 +68,7 @@ onUnmounted(() => {
     <a href="#/glass">{{ t('玻璃材质') }}</a>
     <a href="./pome.js" download>{{ t('下载 pome.js') }}</a>
     <a href="#/changelog">{{ t('版本记录') }}</a>
+    <a href="https://github.com/moyifeng1997/Pome-UI/blob/main/LICENSE">{{ t('MIT 许可证') }}</a>
   </footer>
 </template>
 

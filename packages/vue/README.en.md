@@ -1,6 +1,6 @@
 # Pome UI for Vue
 
-[简体中文](README.md) · **English**
+[简体中文](README.md) · **English** · [MIT License](./LICENSE)
 
 Use 39 components for Vue 3.5+ with TypeScript, two-way binding and slots. Import the form controls, responsive layouts, tables, navigation and overlays you need.
 
@@ -107,3 +107,7 @@ Set `<html lang="en">` before mounting to enable English. Chinese is the default
 Set `data-pome-theme="dark"` on `<html>` for dark mode. Customize `--p-accent`, `--p-surface` and `--p-text` for accent, surface and text colors.
 
 Visit `/#/components` on the local docs site for props, slots and examples. Try `/#/layout` and `/#/glass` to tune layouts and glass materials and copy the generated Vue code.
+
+## License
+
+Pome UI uses the [MIT License](./LICENSE). You can use, modify, distribute and sell the software, including as part of a closed-source product. Keep the copyright and permission notices in all copies or substantial portions of the software.

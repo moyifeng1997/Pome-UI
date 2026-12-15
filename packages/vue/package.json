@@ -1,6 +1,7 @@
 {
   "name": "@pome-ui/vue",
   "version": "0.6.0",
+  "license": "MIT",
   "type": "module",
   "files": ["dist", "README.en.md"],
   "main": "./dist/index.js",

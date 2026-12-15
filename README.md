@@ -1,6 +1,6 @@
 # Pome UI
 
-**简体中文** · [English](README.en.md)
+**简体中文** · [English](README.en.md) · [MIT 许可证](./LICENSE)
 
 Pome UI 是一套受 Apple 界面设计启发的 Web 组件库。你可以直接在 HTML、React 19 或 Vue 3 中使用 39 个自定义元素，也可以在 Vue 3.5+ 项目中使用带类型声明的 Vue 组件。独立动画库提供 32 种预设、手势交互和滚动视差。
 
@@ -251,3 +251,9 @@ const selected = ref<TableKey[]>([])
 - 使用稳定且唯一的字符串或数字作为行标识。表头全选仅作用于当前页，已选标识会跨页和跨筛选保留。永久删除记录时同步更新 selected。
 - 本地模式先按列原始值搜索，再排序和分页。自定义比较器通过列的 compare(a, b) 提供。可用 v-model:sort 和 v-model:page 读取或控制状态。
 - 服务端分页时只将当前页记录传给 PTable，省略 query 和 page-size，并关闭本地列排序。由父组件调用接口，使用独立的 PPagination 绑定后端总记录数与页码。在请求期间将 loading 设为 true。
+
+## 开源许可
+
+Pome UI 采用 [MIT 许可证](./LICENSE)。你可以免费使用、修改、分发和商用，也可以将它集成到闭源产品中。复制或分发软件的全部或重要部分时，请保留版权声明和许可声明。
+
+第三方依赖和品牌标识保留各自的许可与权利。项目使用的 [Emil Kowalski 设计工程技能](.agents/skills/emil-design-eng/LICENSE) 保留其原始 MIT 声明。构建文档站时，Vite 将打包依赖的许可信息写入 `site/dist/THIRD-PARTY-LICENSES.md`。

@@ -1,6 +1,7 @@
 {
   "name": "@pome-ui/motion",
   "version": "0.4.0",
+  "license": "MIT",
   "type": "module",
   "files": ["dist", "README.en.md"],
   "sideEffects": false,

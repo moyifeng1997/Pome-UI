@@ -1,6 +1,6 @@
 # Pome Elements
 
-**简体中文** · [English](README.en.md)
+**简体中文** · [English](README.en.md) · [MIT 许可证](./LICENSE)
 
 使用 39 个原生 JavaScript 自定义元素构建表单、响应式布局、导航和数据表格。组件通过 Shadow DOM 封装样式，可用于 HTML、React 19 和 Vue 3。
 
@@ -118,3 +118,7 @@ const on = ref(true)
 在 `<html>` 上设置 `data-pome-theme="dark"` 启用深色模式。通过 `--p-accent`、`--p-surface` 和 `--p-text` 调整主题色、背景与文字。
 
 使用支持 Custom Elements、Shadow DOM、可构造样式表和 ElementInternals 的现代浏览器。浮层还会使用 Dialog 和 Popover API。文档站的 `/native.html`、`/react.html` 和 `/vue.html` 提供可运行的示例。
+
+## 开源许可
+
+Pome UI 采用 [MIT 许可证](./LICENSE)。你可以免费使用、修改、分发和商用，也可以将它集成到闭源产品中。复制或分发软件的全部或重要部分时，请保留版权声明和许可声明。

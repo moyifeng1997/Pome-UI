@@ -1,13 +1,14 @@
 {
   "name": "pome-ui",
   "private": true,
+  "license": "MIT",
   "type": "module",
   "packageManager": "pnpm@10.28.2",
   "scripts": {
     "dev": "corepack pnpm build:lib && vite",
     "typecheck": "vue-tsc --noEmit",
     "build:lib": "corepack pnpm build:vue && corepack pnpm build:elements && corepack pnpm build:motion",
-    "build": "corepack pnpm typecheck && corepack pnpm build:lib && vite build",
+    "build": "corepack pnpm typecheck && corepack pnpm build:lib && vite build && cp LICENSE site/dist/LICENSE.txt",
     "preview": "vite preview",
     "test": "vitest run",
     "test:e2e": "playwright test",
