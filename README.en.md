@@ -4,7 +4,22 @@
 
 Pome UI is an Apple-inspired Web component library. Use 39 custom elements in HTML, React 19 or Vue 3, or choose typed Vue components for Vue 3.5+. The independent motion library includes 32 presets, gestures and scroll parallax.
 
-**Local preview. The packages are not yet published to npm.** Use Node.js 22.12+ or 24 with Corepack. Run these commands from the repository root.
+## Installation
+
+Choose the package you need. Use `@pome-ui/elements` with React 19. For `v-model` and slots in Vue 3.5+, install `@pome-ui/vue` on its own. Motion and Effects also work independently.
+
+The npm commands below apply to published versions. Before the first release, build and install a local archive as described below.
+
+| Use case | Guide | Install from npm |
+| --- | --- | --- |
+| Custom elements in HTML, React 19 or Vue 3 | [@pome-ui/elements](packages/elements/README.en.md) | `npm install @pome-ui/elements` |
+| Vue 3.5+ components, slots and two-way binding | [@pome-ui/vue](packages/vue/README.en.md) | `npm install @pome-ui/vue` |
+| Standalone animations, gestures and parallax | [@pome-ui/motion](packages/motion/README.en.md) | `npm install @pome-ui/motion` |
+| Three.js liquid mist with Canvas fallback | [@pome-ui/effects](packages/effects/README.en.md) | `npm install @pome-ui/effects` |
+
+## Local builds and previews
+
+Use Node.js 22.12+ or 24 with Corepack. Run these commands from the repository root.
 
 ```sh
 corepack pnpm install --frozen-lockfile
@@ -13,12 +28,7 @@ corepack pnpm dev
 
 Open the URL printed in the terminal. Visit `/#/guide` for installation instructions or `/#/components` to try the components. The development command builds all four packages first. To build just the libraries, run `corepack pnpm build:lib`. Copy the script or archive you need from `site/public/` to your project.
 
-| Use case | Integration guide | Local archive |
-| --- | --- | --- |
-| Custom elements in HTML, React 19 or Vue 3 | [@pome-ui/elements](packages/elements/README.en.md) | `pome-ui-elements-0.4.0.tgz` |
-| Vue 3.5+ components, slots and two-way binding | [@pome-ui/vue](packages/vue/README.en.md) | `pome-ui-vue-0.6.0.tgz` |
-| Standalone animations, gestures and parallax | [@pome-ui/motion](packages/motion/README.en.md) | `pome-ui-motion-0.4.0.tgz` |
-| Three.js liquid mist with Canvas fallback | [@pome-ui/effects](packages/effects/README.en.md) | `pome-ui-effects-0.1.0.tgz` |
+For example, copy the Vue archive next to your app’s `package.json` and run `npm install ./pome-ui-vue-0.6.0.tgz` in that directory. Keep the archive for future installs.
 
 ## English and Chinese
 
@@ -48,7 +58,7 @@ Copy `packages/elements/dist/pome.js` next to your HTML file. Load the script on
 </script>
 ```
 
-For a bundled app, copy `site/public/pome-ui-elements-0.4.0.tgz` into your project, run `npm install ./pome-ui-elements-0.4.0.tgz` and add `import '@pome-ui/elements'` to the client entry point. The elements use Custom Elements, Shadow DOM, constructable stylesheets, ElementInternals, Dialog and Popover APIs. In a server-rendered app, render the tags on the server and register them in the browser.
+In a bundled app, install `@pome-ui/elements` and add `import '@pome-ui/elements'` once in the client entry point. The elements use Custom Elements, Shadow DOM, constructable stylesheets, ElementInternals, Dialog and Popover APIs. In a server-rendered app, render the tags on the server and register them in the browser.
 
 | Demo | Integration |
 | --- | --- |
@@ -164,11 +174,7 @@ Browser tests use port 5197 by default. Set `POME_PORT` to choose another port. 
 
 ## Use the Vue package in another project
 
-Copy `site/public/pome-ui-vue-0.6.0.tgz` to your Vue 3.5+ project root. Keep the archive available for future installs.
-
-```sh
-npm install ./pome-ui-vue-0.6.0.tgz
-```
+In your Vue 3.5+ project, follow the installation instructions above to add `@pome-ui/vue`.
 
 Add `import '@pome-ui/vue/style.css'` once in your entry file. Import individual components where you use them.
 

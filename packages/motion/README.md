@@ -1,31 +1,18 @@
 # Pome Motion
 
-**简体中文** · [English](README.en.md) · [MIT 许可证](./LICENSE)
+**简体中文** · [English](https://github.com/moyifeng1997/Pome-UI/blob/main/packages/motion/README.en.md) · [GitHub](https://github.com/moyifeng1997/Pome-UI) · [MIT 许可证](https://github.com/moyifeng1997/Pome-UI/blob/main/packages/motion/LICENSE)
 
 独立的原生 JavaScript 动画库，基于 Web Animations API，无运行时依赖。可用于 HTML 元素、Pome 自定义元素，以及 React 和 Vue 组件中的 DOM 引用。
 
-**本地预览版 · @pome-ui/motion 0.4.0**。在 Pome UI 仓库根目录安装依赖后运行 `corepack pnpm build:motion`，从 `site/public/` 获取脚本或安装包。也可以在文档站 `/#/motion` 预览 32 种动画并下载所需文件。
+## 通过 npm 安装
 
-## 浏览器脚本
-
-将 `pome-motion.js` 复制到 HTML 文件旁。浏览器加载脚本后，可通过全局对象 `PomeMotion` 调用动画。
-
-```html
-<script src="./pome-motion.js"></script>
-<div class="item">照片</div>
-<div class="item">音乐</div>
-<script>
-  PomeMotion.animate('.item', 'spring', { duration: 700, stagger: 100 })
-</script>
-```
-
-## ES 模块
-
-将安装包复制到目标项目根目录并执行安装命令。模块包含 TypeScript 声明。
+在项目根目录安装 ES 模块。包中包含 TypeScript 类型声明。
 
 ```sh
-npm install ./pome-ui-motion-0.4.0.tgz
+npm install @pome-ui/motion
 ```
+
+如果目标版本尚未发布，在 [Pome UI 仓库](https://github.com/moyifeng1997/Pome-UI) 根目录安装依赖并运行 `corepack pnpm build:motion`。将 `site/public/pome-ui-motion-0.4.0.tgz` 复制到目标项目根目录，执行 `npm install ./pome-ui-motion-0.4.0.tgz` 并保留压缩包。
 
 在目标元素挂载后调用 `animate` 或 `inView`。
 
@@ -36,6 +23,19 @@ const group = animate('.item', 'rise', { duration: 400, stagger: 70 })
 const stop = inView('.card', 'zoomIn', { once: false })
 
 // 页面卸载时调用 group.cancel() 和 stop()
+```
+
+## 浏览器脚本
+
+将 `node_modules/@pome-ui/motion/dist/pome-motion.js` 复制到 HTML 文件旁，也可以从本地文档站 `/#/motion` 下载脚本并预览 32 种动画。浏览器加载脚本后，可通过全局对象 `PomeMotion` 调用动画。
+
+```html
+<script src="./pome-motion.js"></script>
+<div class="item">照片</div>
+<div class="item">音乐</div>
+<script>
+  PomeMotion.animate('.item', 'spring', { duration: 700, stagger: 100 })
+</script>
 ```
 
 ## 6 个交互动效
@@ -128,4 +128,4 @@ onUnmounted(() => stop?.())
 
 ## 开源许可
 
-Pome UI 采用 [MIT 许可证](./LICENSE)。你可以免费使用、修改、分发和商用，也可以将它集成到闭源产品中。复制或分发软件的全部或重要部分时，请保留版权声明和许可声明。
+Pome UI 采用 [MIT 许可证](https://github.com/moyifeng1997/Pome-UI/blob/main/packages/motion/LICENSE)。你可以免费使用、修改、分发和商用，也可以将它集成到闭源产品中。复制或分发软件的全部或重要部分时，请保留版权声明和许可声明。

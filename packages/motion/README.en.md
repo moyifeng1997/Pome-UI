@@ -1,31 +1,18 @@
 # Pome Motion
 
-[简体中文](README.md) · **English** · [MIT License](./LICENSE)
+[简体中文](https://github.com/moyifeng1997/Pome-UI/blob/main/packages/motion/README.md) · **English** · [GitHub](https://github.com/moyifeng1997/Pome-UI) · [MIT License](https://github.com/moyifeng1997/Pome-UI/blob/main/packages/motion/LICENSE)
 
 Pome Motion is a standalone JavaScript animation library built on the Web Animations API. It has no runtime dependencies. Animate HTML elements, Pome custom elements or DOM refs in React and Vue.
 
-**Local preview · @pome-ui/motion 0.4.0**. After installing the workspace dependencies, run `corepack pnpm build:motion` in the Pome UI repository root. Find both files in `site/public/` or visit `/#/motion` on the local docs site to preview 32 presets and download the files.
+## Install from npm
 
-## Browser script
-
-Place `pome-motion.js` next to the HTML file. The script exposes the global `PomeMotion` object.
-
-```html
-<script src="./pome-motion.js"></script>
-<div class="item">Photos</div>
-<div class="item">Music</div>
-<script>
-  PomeMotion.animate('.item', 'spring', { duration: 700, stagger: 100 })
-</script>
-```
-
-## ES module
-
-Copy the archive into your project root and install it. The module includes TypeScript declarations.
+Install the ES module in your project root. The package includes TypeScript declarations.
 
 ```sh
-npm install ./pome-ui-motion-0.4.0.tgz
+npm install @pome-ui/motion
 ```
+
+For an unreleased version, install the workspace dependencies in the [Pome UI repository](https://github.com/moyifeng1997/Pome-UI) and run `corepack pnpm build:motion` at the repository root. Copy `site/public/pome-ui-motion-0.4.0.tgz` to your app’s root, run `npm install ./pome-ui-motion-0.4.0.tgz` and keep the archive for future installs.
 
 Call `animate` and `inView` after mounting the target elements.
 
@@ -36,6 +23,19 @@ const group = animate('.item', 'rise', { duration: 400, stagger: 70 })
 const stop = inView('.card', 'zoomIn', { once: false })
 
 // Call group.cancel() and stop() on unmount.
+```
+
+## Browser script
+
+Copy `node_modules/@pome-ui/motion/dist/pome-motion.js` next to your HTML file. You can also download the script and preview 32 presets at `/#/motion` on the local docs site. The script exposes the global `PomeMotion` object.
+
+```html
+<script src="./pome-motion.js"></script>
+<div class="item">Photos</div>
+<div class="item">Music</div>
+<script>
+  PomeMotion.animate('.item', 'spring', { duration: 700, stagger: 100 })
+</script>
 ```
 
 ## Six interactive effects
@@ -134,4 +134,4 @@ During a group exit, elements that finish early stay transparent until the group
 
 ## License
 
-Pome UI uses the [MIT License](./LICENSE). You can use, modify, distribute and sell the software, including as part of a closed-source product. Keep the copyright and permission notices in all copies or substantial portions of the software.
+Pome UI uses the [MIT License](https://github.com/moyifeng1997/Pome-UI/blob/main/packages/motion/LICENSE). You can use, modify, distribute and sell the software, including as part of a closed-source product. Keep the copyright and permission notices in all copies or substantial portions of the software.

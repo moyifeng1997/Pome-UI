@@ -1,10 +1,22 @@
 # @pome-ui/effects
 
-**简体中文** · [English](README.en.md)
+**简体中文** · [English](https://github.com/moyifeng1997/Pome-UI/blob/main/packages/effects/README.en.md) · [GitHub](https://github.com/moyifeng1997/Pome-UI) · [MIT 许可证](https://github.com/moyifeng1997/Pome-UI/blob/main/packages/effects/LICENSE)
 
 `Aurora` 在指定容器中绘制从右上角向外不规则扩散的半透明雾气，可独立使用。请为容器设置宽高和背景色。浏览器支持 WebGL 2 且容器可见时才加载 Three.js。无 WebGL 2、上下文丢失或模块加载失败时使用 Canvas 2D。初次加载时若系统开启减弱动态效果，则显示静态画面。
 
-在仓库根目录运行 `corepack pnpm build:effects`，把 `site/public/pome-ui-effects-0.1.0.tgz` 复制到使用 ESM 构建工具的项目中，运行 `npm install ./pome-ui-effects-0.1.0.tgz`。
+## 通过 npm 安装
+
+在支持 ES 模块的打包项目中运行以下命令。npm 会同时安装 Three.js。
+
+```sh
+npm install @pome-ui/effects
+```
+
+如果目标版本尚未发布，在 [Pome UI 仓库](https://github.com/moyifeng1997/Pome-UI) 根目录安装依赖并运行 `corepack pnpm build:effects`。将 `site/public/pome-ui-effects-0.1.0.tgz` 复制到目标项目根目录，执行 `npm install ./pome-ui-effects-0.1.0.tgz` 并保留压缩包。
+
+## 绘制雾气背景
+
+在页面中添加容器，等容器挂载后再调用 `Aurora.mount`。
 
 ```html
 <div id="background" style="height: 70vh; background: #060c21" aria-hidden="true"></div>

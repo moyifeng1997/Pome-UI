@@ -1,4 +1,10 @@
 export default {
+  "通过 npm 安装": "Install from npm",
+  "React 19 和原生 JS 项目选 Elements，Vue 3.5+ 组件选 Vue。Motion 提供动画，Effects 提供雾气背景。": "Choose Elements for React 19 or vanilla JS, or Vue for Vue 3.5+ components. Use Motion for animations and Effects for mist backgrounds.",
+  "以下命令适用于已发布的版本。首次发布前，请使用本地安装包。": "These commands install published versions. Before the first release, use a local archive.",
+  "选择 npm 包": "Choose an npm package",
+  "查看 GitHub 使用说明": "Read the guide on GitHub",
+  "本地脚本与组件包": "Local scripts and packages",
   "模板": "Templates",
   "页面模板": "Page templates",
   "管理后台": "Admin dashboard",

@@ -64,6 +64,23 @@ for (const framework of ['native','react','vue']) {
   })
 }
 
+test('安装指南按包切换 npm 命令和对应语言的仓库文档', async ({page}) => {
+  await page.setViewportSize({width:320,height:740})
+  await page.goto('/#/guide')
+  const guide = page.locator('.npm-guide')
+  for (const lang of ['zh-CN','en']) {
+    if (lang === 'en') await page.getByRole('button',{name:'Switch to English'}).click()
+    const file = lang === 'en' ? 'README.en.md' : 'README.md'
+    for (const name of ['Elements','Vue','Motion','Effects']) {
+      await guide.getByText(name,{exact:true}).click()
+      await expect(guide.locator('code')).toHaveText('npm install @pome-ui/' + name.toLowerCase())
+      await expect(guide.getByRole('link')).toHaveAttribute('href',
+        'https://github.com/moyifeng1997/Pome-UI/blob/main/packages/' + name.toLowerCase() + '/' + file)
+    }
+    expect(await guide.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true)
+  }
+})
+
 test('指南提供三种接入方式与组件 HTML 代码', async ({page}) => {
   await page.goto('/#/guide')
   await expect(page.locator('a[download][href="./pome.js"]')).toBeVisible()

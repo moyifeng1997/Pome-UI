@@ -4,7 +4,22 @@
 
 Pome UI 是一套受 Apple 界面设计启发的 Web 组件库。你可以直接在 HTML、React 19 或 Vue 3 中使用 39 个自定义元素，也可以在 Vue 3.5+ 项目中使用带类型声明的 Vue 组件。独立动画库提供 32 种预设、手势交互和滚动视差。
 
-**当前为本地预览版，尚未发布至 npm。** 在项目根目录运行以下命令，使用支持 Corepack 的 Node.js 22.12+ 或 24。
+## 安装
+
+按需选择一个包。React 19 使用 `@pome-ui/elements`。Vue 3.5+ 项目如果需要 `v-model` 和插槽，直接使用 `@pome-ui/vue` 即可。动画和背景特效可以单独安装。
+
+下表中的 npm 命令适用于已发布的版本。首次发布前，请按下方步骤从源码构建并安装本地包。
+
+| 使用场景 | 接入指南 | npm 安装命令 |
+| --- | --- | --- |
+| HTML、React 19 或 Vue 3 的原生标签 | [@pome-ui/elements](packages/elements/README.md) | `npm install @pome-ui/elements` |
+| Vue 3.5+ 的组件、插槽与双向绑定 | [@pome-ui/vue](packages/vue/README.md) | `npm install @pome-ui/vue` |
+| 独立动画、手势与视差 | [@pome-ui/motion](packages/motion/README.md) | `npm install @pome-ui/motion` |
+| Three.js 液态雾气背景与 Canvas 回退 | [@pome-ui/effects](packages/effects/README.md) | `npm install @pome-ui/effects` |
+
+## 本地构建与预览
+
+使用支持 Corepack 的 Node.js 22.12+ 或 24。在仓库根目录运行以下命令。
 
 ```sh
 corepack pnpm install --frozen-lockfile
@@ -13,12 +28,7 @@ corepack pnpm dev
 
 打开终端显示的网址，进入 `/#/guide` 查看安装指南，或在 `/#/components` 试用组件。开发命令会先构建四个包，也可以单独运行 `corepack pnpm build:lib`。将 `site/public/` 中所需的脚本或安装包复制到你的项目。
 
-| 使用场景 | 接入指南 | 本地安装包 |
-| --- | --- | --- |
-| HTML、React 19 或 Vue 3 的原生标签 | [@pome-ui/elements](packages/elements/README.md) | `pome-ui-elements-0.4.0.tgz` |
-| Vue 3.5+ 的组件、插槽与双向绑定 | [@pome-ui/vue](packages/vue/README.md) | `pome-ui-vue-0.6.0.tgz` |
-| 独立动画、手势与视差 | [@pome-ui/motion](packages/motion/README.md) | `pome-ui-motion-0.4.0.tgz` |
-| Three.js 液态雾气背景与 Canvas 回退 | [@pome-ui/effects](packages/effects/README.md) | `pome-ui-effects-0.1.0.tgz` |
+例如，将 Vue 安装包复制到目标项目的 `package.json` 旁，在该目录执行 `npm install ./pome-ui-vue-0.6.0.tgz`。请保留压缩包，方便重新安装依赖。
 
 ## 中英文切换
 
@@ -48,7 +58,7 @@ corepack pnpm dev
 </script>
 ```
 
-也可以复制 `site/public/pome-ui-elements-0.4.0.tgz` 到目标项目，执行 `npm install ./pome-ui-elements-0.4.0.tgz`，在客户端入口执行一次 `import '@pome-ui/elements'`。原生组件使用现代浏览器的 Custom Elements、Shadow DOM、可构造样式表、ElementInternals、Dialog 和 Popover API。服务端只输出标签，浏览器加载脚本后注册组件。
+在使用打包工具的项目中，安装 `@pome-ui/elements` 后，在客户端入口执行一次 `import '@pome-ui/elements'` 即可。原生组件使用现代浏览器的 Custom Elements、Shadow DOM、可构造样式表、ElementInternals、Dialog 和 Popover API。服务端只输出标签，浏览器加载脚本后注册组件。
 
 - 原生示例在 `/native.html`。单独运行时只需本地脚本，示例页的 example.css 为外围布局样式。
 - React 19 示例在 `/react.html`，源码见 `site/src/integrations/react.jsx`。用 `checked={on}` 传状态，`onchange={e => setOn(e.target.checked)}` 监听原生事件，数组直接传属性。
@@ -158,11 +168,7 @@ corepack pnpm test:e2e
 
 ## 在其他 Vue 项目使用
 
-从使用指南下载或复制 `site/public/pome-ui-vue-0.6.0.tgz` 到目标项目根目录，保留压缩包用于后续依赖安装。
-
-```sh
-npm install ./pome-ui-vue-0.6.0.tgz
-```
+在 Vue 3.5+ 项目中，按上面的安装说明添加 `@pome-ui/vue`。
 
 在入口文件引入一次 `import '@pome-ui/vue/style.css'`，随后可按需导入组件。
 

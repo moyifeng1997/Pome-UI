@@ -1,12 +1,28 @@
 # Pome Elements
 
-[简体中文](README.md) · **English** · [MIT License](./LICENSE)
+[简体中文](https://github.com/moyifeng1997/Pome-UI/blob/main/packages/elements/README.md) · **English** · [GitHub](https://github.com/moyifeng1997/Pome-UI) · [MIT License](https://github.com/moyifeng1997/Pome-UI/blob/main/packages/elements/LICENSE)
 
 Build forms, responsive layouts, navigation and tables with 39 JavaScript custom elements. The components encapsulate their styles in Shadow DOM and work in HTML, React 19 and Vue 3.
 
+## Install from npm
+
+Install the package in your bundled app. The components include their styles.
+
+```sh
+npm install @pome-ui/elements
+```
+
+For an unreleased version, install the workspace dependencies in the [Pome UI repository](https://github.com/moyifeng1997/Pome-UI) and run `corepack pnpm build:elements` at the repository root. Copy `site/public/pome-ui-elements-0.4.0.tgz` to your app’s root, run `npm install ./pome-ui-elements-0.4.0.tgz` and keep the archive for future installs.
+
+Import the module once in the client entry point, such as `main.js`. For server rendering, output the tags on the server and register them in the browser. Choose either the browser script or the module.
+
+```js
+import '@pome-ui/elements'
+```
+
 ## Use a browser script
 
-Place `pome.js` from the docs site next to `index.html`. The script includes the styles and registers all tags. Toggle the switch to see the status change.
+For a plain HTML page, place `pome.js` next to `index.html`. Copy it from `node_modules/@pome-ui/elements/dist/` or download it from the docs site. The script includes the styles and registers all tags. Toggle the switch to see the status change.
 
 ```html
 <!doctype html>
@@ -32,20 +48,6 @@ Place `pome.js` from the docs site next to `index.html`. The script includes the
 ```
 
 HTML boolean attributes are true when present. Remove `checked` or set `element.checked = false` in JavaScript to switch it off.
-
-## Install in a bundled project
-
-**Local preview · @pome-ui/elements 0.4.0**. After installing the workspace dependencies, run `corepack pnpm build:elements` from the Pome UI repository root. Copy `pome-ui-elements-0.4.0.tgz` from `site/public/` to your project root and run the command below. Keep the archive available for future installs.
-
-```sh
-npm install ./pome-ui-elements-0.4.0.tgz
-```
-
-Import the module once in the client entry point, such as `main.js`. For server rendering, output the tags on the server and register them in the browser. Choose either the browser script or the module.
-
-```js
-import '@pome-ui/elements'
-```
 
 ## React 19
 
@@ -121,4 +123,4 @@ Use a modern browser with Custom Elements, Shadow DOM, constructable stylesheets
 
 ## License
 
-Pome UI uses the [MIT License](./LICENSE). You can use, modify, distribute and sell the software, including as part of a closed-source product. Keep the copyright and permission notices in all copies or substantial portions of the software.
+Pome UI uses the [MIT License](https://github.com/moyifeng1997/Pome-UI/blob/main/packages/elements/LICENSE). You can use, modify, distribute and sell the software, including as part of a closed-source product. Keep the copyright and permission notices in all copies or substantial portions of the software.

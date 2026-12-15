@@ -1,6 +1,11 @@
 {
   "name": "@pome-ui/elements",
   "version": "0.4.0",
+  "description": "Apple-inspired Web Components for HTML, React 19 and Vue 3 with built-in styles and responsive layouts.",
+  "keywords": ["pome-ui", "web-components", "custom-elements", "shadow-dom", "ui-components", "react", "vue", "responsive-layout"],
+  "homepage": "https://github.com/moyifeng1997/Pome-UI/tree/main/packages/elements#readme",
+  "repository": {"type": "git", "url": "git+https://github.com/moyifeng1997/Pome-UI.git", "directory": "packages/elements"},
+  "bugs": {"url": "https://github.com/moyifeng1997/Pome-UI/issues"},
   "license": "MIT",
   "type": "module",
   "files": ["dist", "README.en.md"],

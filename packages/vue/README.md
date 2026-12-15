@@ -1,16 +1,18 @@
 # Pome UI for Vue
 
-**简体中文** · [English](README.en.md) · [MIT 许可证](./LICENSE)
+**简体中文** · [English](https://github.com/moyifeng1997/Pome-UI/blob/main/packages/vue/README.en.md) · [GitHub](https://github.com/moyifeng1997/Pome-UI) · [MIT 许可证](https://github.com/moyifeng1997/Pome-UI/blob/main/packages/vue/LICENSE)
 
 适用于 Vue 3.5+ 的 39 个组件，支持 TypeScript、双向绑定与插槽。可按需导入表单控件、响应式布局、数据表格、导航和浮层。
 
-## 安装
+## 通过 npm 安装
 
-**本地预览版 · @pome-ui/vue 0.6.0**。在 Pome UI 仓库根目录安装依赖后，运行 `corepack pnpm build:vue`。将 `site/public/` 中的 `pome-ui-vue-0.6.0.tgz` 复制到目标项目根目录，运行以下命令。后续安装依赖时，请保留这个文件。
+在已有的 Vue 3.5+ 项目中运行以下命令。
 
 ```sh
-npm install ./pome-ui-vue-0.6.0.tgz
+npm install @pome-ui/vue
 ```
+
+如果目标版本尚未发布，在 [Pome UI 仓库](https://github.com/moyifeng1997/Pome-UI) 根目录安装依赖并运行 `corepack pnpm build:vue`。将 `site/public/pome-ui-vue-0.6.0.tgz` 复制到目标项目根目录，执行 `npm install ./pome-ui-vue-0.6.0.tgz` 并保留压缩包。
 
 在应用入口 `main.ts` 中引入一次样式。组件包会安装 Reka UI 并注册所需的自定义元素，使用 Vue 组件时无需另装 `@pome-ui/elements`。
 
@@ -110,4 +112,4 @@ const selected = ref<TableKey[]>([])
 
 ## 开源许可
 
-Pome UI 采用 [MIT 许可证](./LICENSE)。你可以免费使用、修改、分发和商用，也可以将它集成到闭源产品中。复制或分发软件的全部或重要部分时，请保留版权声明和许可声明。
+Pome UI 采用 [MIT 许可证](https://github.com/moyifeng1997/Pome-UI/blob/main/packages/vue/LICENSE)。你可以免费使用、修改、分发和商用，也可以将它集成到闭源产品中。复制或分发软件的全部或重要部分时，请保留版权声明和许可声明。

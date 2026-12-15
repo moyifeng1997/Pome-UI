@@ -1,6 +1,11 @@
 {
   "name": "@pome-ui/effects",
   "version": "0.1.0",
+  "description": "Animated mist backgrounds with lazy-loaded Three.js, WebGL 2 and a Canvas 2D fallback.",
+  "keywords": ["pome-ui", "three.js", "webgl2", "canvas", "background", "shader", "animation", "parallax"],
+  "homepage": "https://github.com/moyifeng1997/Pome-UI/tree/main/packages/effects#readme",
+  "repository": {"type": "git", "url": "git+https://github.com/moyifeng1997/Pome-UI.git", "directory": "packages/effects"},
+  "bugs": {"url": "https://github.com/moyifeng1997/Pome-UI/issues"},
   "license": "MIT",
   "type": "module",
   "files": ["dist", "README.en.md"],

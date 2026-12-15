@@ -1,12 +1,28 @@
 # Pome Elements
 
-**简体中文** · [English](README.en.md) · [MIT 许可证](./LICENSE)
+**简体中文** · [English](https://github.com/moyifeng1997/Pome-UI/blob/main/packages/elements/README.en.md) · [GitHub](https://github.com/moyifeng1997/Pome-UI) · [MIT 许可证](https://github.com/moyifeng1997/Pome-UI/blob/main/packages/elements/LICENSE)
 
 使用 39 个原生 JavaScript 自定义元素构建表单、响应式布局、导航和数据表格。组件通过 Shadow DOM 封装样式，可用于 HTML、React 19 和 Vue 3。
 
+## 通过 npm 安装
+
+在使用打包工具的项目中安装组件包。样式随组件一起加载。
+
+```sh
+npm install @pome-ui/elements
+```
+
+如果目标版本尚未发布，在 [Pome UI 仓库](https://github.com/moyifeng1997/Pome-UI) 根目录安装依赖并运行 `corepack pnpm build:elements`。将 `site/public/pome-ui-elements-0.4.0.tgz` 复制到目标项目根目录，执行 `npm install ./pome-ui-elements-0.4.0.tgz` 并保留压缩包。
+
+在浏览器入口 `main.js` 中引入一次模块即可。使用服务端渲染时，服务器输出标签，浏览器加载模块并注册组件。脚本和模块两种方式任选一种。
+
+```js
+import '@pome-ui/elements'
+```
+
 ## 直接在 HTML 中使用
 
-将文档站提供的 `pome.js` 放在 `index.html` 旁。脚本包含样式并注册所有标签。点击开关即可看到状态变化。
+无需打包工具时，将 `node_modules/@pome-ui/elements/dist/pome.js` 或文档站下载的 `pome.js` 放在 `index.html` 旁。脚本包含样式并注册所有标签。点击开关即可看到状态变化。
 
 ```html
 <!doctype html>
@@ -32,20 +48,6 @@
 ```
 
 HTML 布尔属性只要存在就表示开启。关闭开关时移除 `checked` 属性，或在 JavaScript 中设置 `element.checked = false`。
-
-## 在打包项目中安装
-
-**本地预览版 · @pome-ui/elements 0.4.0**。在 Pome UI 仓库根目录安装依赖后，运行 `corepack pnpm build:elements`。将 `site/public/` 中的 `pome-ui-elements-0.4.0.tgz` 复制到目标项目根目录，运行以下命令。后续安装依赖时，请保留这个文件。
-
-```sh
-npm install ./pome-ui-elements-0.4.0.tgz
-```
-
-在浏览器入口 `main.js` 中引入一次模块即可。使用服务端渲染时，服务器输出标签，浏览器加载模块并注册组件。脚本和模块两种方式任选一种。
-
-```js
-import '@pome-ui/elements'
-```
 
 ## React 19
 
@@ -121,4 +123,4 @@ const on = ref(true)
 
 ## 开源许可
 
-Pome UI 采用 [MIT 许可证](./LICENSE)。你可以免费使用、修改、分发和商用，也可以将它集成到闭源产品中。复制或分发软件的全部或重要部分时，请保留版权声明和许可声明。
+Pome UI 采用 [MIT 许可证](https://github.com/moyifeng1997/Pome-UI/blob/main/packages/elements/LICENSE)。你可以免费使用、修改、分发和商用，也可以将它集成到闭源产品中。复制或分发软件的全部或重要部分时，请保留版权声明和许可声明。
